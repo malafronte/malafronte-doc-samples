@@ -1,0 +1,13 @@
+[project]
+name = "info-terza-ai-02"
+version = "0.1.0"
+description = "Dataset tabellari, pulizia ed esplorazione con Pandas su estratti didattici"
+requires-python = ">=3.13"
+dependencies = ["pandas>=2.2", "numpy>=2.2,<3"]
+
+[dependency-groups]
+dev = ["pytest>=8.4,<10", "ruff>=0.11,<1"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
