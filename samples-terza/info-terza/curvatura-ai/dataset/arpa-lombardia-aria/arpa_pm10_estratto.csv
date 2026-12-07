@@ -1,0 +1,731 @@
+data,sensore,stazione,pm10_ug_m3,stato
+2025-01-01,10320,Milano v. Senato,169,VA
+2025-01-02,10320,Milano v. Senato,116,VA
+2025-01-03,10320,Milano v. Senato,55,VA
+2025-01-04,10320,Milano v. Senato,39,VA
+2025-01-05,10320,Milano v. Senato,45,VA
+2025-01-06,10320,Milano v. Senato,35,VA
+2025-01-07,10320,Milano v. Senato,28,VA
+2025-01-08,10320,Milano v. Senato,34,VA
+2025-01-09,10320,Milano v. Senato,18,VA
+2025-01-10,10320,Milano v. Senato,28,VA
+2025-01-11,10320,Milano v. Senato,24,VA
+2025-01-12,10320,Milano v. Senato,29,VA
+2025-01-13,10320,Milano v. Senato,39,VA
+2025-01-14,10320,Milano v. Senato,41,VA
+2025-01-15,10320,Milano v. Senato,59,VA
+2025-01-16,10320,Milano v. Senato,48,VA
+2025-01-17,10320,Milano v. Senato,40,VA
+2025-01-18,10320,Milano v. Senato,53,VA
+2025-01-19,10320,Milano v. Senato,33,VA
+2025-01-20,10320,Milano v. Senato,18,VA
+2025-01-21,10320,Milano v. Senato,29,VA
+2025-01-22,10320,Milano v. Senato,27,VA
+2025-01-23,10320,Milano v. Senato,21,VA
+2025-01-24,10320,Milano v. Senato,31,VA
+2025-01-25,10320,Milano v. Senato,26,VA
+2025-01-26,10320,Milano v. Senato,12,VA
+2025-01-27,10320,Milano v. Senato,18,VA
+2025-01-28,10320,Milano v. Senato,16,VA
+2025-01-29,10320,Milano v. Senato,29,VA
+2025-01-30,10320,Milano v. Senato,39,VA
+2025-01-31,10320,Milano v. Senato,38,VA
+2025-02-01,10320,Milano v. Senato,16,VA
+2025-02-02,10320,Milano v. Senato,21,VA
+2025-02-03,10320,Milano v. Senato,41,VA
+2025-02-04,10320,Milano v. Senato,42,VA
+2025-02-05,10320,Milano v. Senato,61,VA
+2025-02-06,10320,Milano v. Senato,58,VA
+2025-02-07,10320,Milano v. Senato,33,VA
+2025-02-08,10320,Milano v. Senato,32,VA
+2025-02-09,10320,Milano v. Senato,16,VA
+2025-02-10,10320,Milano v. Senato,26,VA
+2025-02-11,10320,Milano v. Senato,29,VA
+2025-02-12,10320,Milano v. Senato,25,VA
+2025-02-13,10320,Milano v. Senato,43,VA
+2025-02-14,10320,Milano v. Senato,24,VA
+2025-02-15,10320,Milano v. Senato,22,VA
+2025-02-16,10320,Milano v. Senato,33,VA
+2025-02-17,10320,Milano v. Senato,31,VA
+2025-02-18,10320,Milano v. Senato,34,VA
+2025-02-19,10320,Milano v. Senato,29,VA
+2025-02-20,10320,Milano v. Senato,49,VA
+2025-02-21,10320,Milano v. Senato,83,VA
+2025-02-22,10320,Milano v. Senato,88,VA
+2025-02-23,10320,Milano v. Senato,81,VA
+2025-02-24,10320,Milano v. Senato,99,VA
+2025-02-25,10320,Milano v. Senato,86,VA
+2025-02-26,10320,Milano v. Senato,35,VA
+2025-02-27,10320,Milano v. Senato,34,VA
+2025-02-28,10320,Milano v. Senato,34,VA
+2025-03-01,10320,Milano v. Senato,16,VA
+2025-03-02,10320,Milano v. Senato,19,VA
+2025-03-03,10320,Milano v. Senato,37,VA
+2025-03-04,10320,Milano v. Senato,53,VA
+2025-03-05,10320,Milano v. Senato,59,VA
+2025-03-06,10320,Milano v. Senato,48,VA
+2025-03-07,10320,Milano v. Senato,46,VA
+2025-03-08,10320,Milano v. Senato,56,VA
+2025-03-09,10320,Milano v. Senato,53,VA
+2025-03-10,10320,Milano v. Senato,24,VA
+2025-03-11,10320,Milano v. Senato,25,VA
+2025-03-12,10320,Milano v. Senato,14,VA
+2025-03-13,10320,Milano v. Senato,18,VA
+2025-03-14,10320,Milano v. Senato,9,VA
+2025-03-15,10320,Milano v. Senato,9,VA
+2025-03-16,10320,Milano v. Senato,13,VA
+2025-03-17,10320,Milano v. Senato,19,VA
+2025-03-18,10320,Milano v. Senato,14,VA
+2025-03-19,10320,Milano v. Senato,25,VA
+2025-03-20,10320,Milano v. Senato,44,VA
+2025-03-21,10320,Milano v. Senato,55,VA
+2025-03-22,10320,Milano v. Senato,34,VA
+2025-03-23,10320,Milano v. Senato,11,VA
+2025-03-24,10320,Milano v. Senato,17,VA
+2025-03-25,10320,Milano v. Senato,27,VA
+2025-03-26,10320,Milano v. Senato,22,VA
+2025-03-27,10320,Milano v. Senato,22,VA
+2025-03-28,10320,Milano v. Senato,21,VA
+2025-03-29,10320,Milano v. Senato,13,VA
+2025-03-30,10320,Milano v. Senato,14,VA
+2025-03-31,10320,Milano v. Senato,10,VA
+2025-04-01,10320,Milano v. Senato,13,VA
+2025-04-02,10320,Milano v. Senato,19,VA
+2025-04-03,10320,Milano v. Senato,29,VA
+2025-04-04,10320,Milano v. Senato,39,VA
+2025-04-05,10320,Milano v. Senato,36,VA
+2025-04-06,10320,Milano v. Senato,27,VA
+2025-04-07,10320,Milano v. Senato,23,VA
+2025-04-08,10320,Milano v. Senato,23,VA
+2025-04-09,10320,Milano v. Senato,39,VA
+2025-04-10,10320,Milano v. Senato,37,VA
+2025-04-11,10320,Milano v. Senato,37,VA
+2025-04-12,10320,Milano v. Senato,24,VA
+2025-04-13,10320,Milano v. Senato,13,VA
+2025-04-14,10320,Milano v. Senato,20,VA
+2025-04-15,10320,Milano v. Senato,11,VA
+2025-04-16,10320,Milano v. Senato,23,VA
+2025-04-17,10320,Milano v. Senato,11,VA
+2025-04-18,10320,Milano v. Senato,9,VA
+2025-04-19,10320,Milano v. Senato,12,VA
+2025-04-20,10320,Milano v. Senato,19,VA
+2025-04-21,10320,Milano v. Senato,15,VA
+2025-04-22,10320,Milano v. Senato,17,VA
+2025-04-23,10320,Milano v. Senato,22,VA
+2025-04-24,10320,Milano v. Senato,9,VA
+2025-04-25,10320,Milano v. Senato,11,VA
+2025-04-26,10320,Milano v. Senato,8,VA
+2025-04-27,10320,Milano v. Senato,10,VA
+2025-04-28,10320,Milano v. Senato,18,VA
+2025-04-29,10320,Milano v. Senato,NaN,NA
+2025-04-30,10320,Milano v. Senato,27,VA
+2025-05-01,10320,Milano v. Senato,26,VA
+2025-05-02,10320,Milano v. Senato,25,VA
+2025-05-03,10320,Milano v. Senato,21,VA
+2025-05-04,10320,Milano v. Senato,17,VA
+2025-05-05,10320,Milano v. Senato,16,VA
+2025-05-06,10320,Milano v. Senato,NaN,NA
+2025-05-07,10320,Milano v. Senato,11,VA
+2025-05-08,10320,Milano v. Senato,19,VA
+2025-05-09,10320,Milano v. Senato,15,VA
+2025-05-10,10320,Milano v. Senato,16,VA
+2025-05-11,10320,Milano v. Senato,16,VA
+2025-05-12,10320,Milano v. Senato,16,VA
+2025-05-13,10320,Milano v. Senato,14,VA
+2025-05-14,10320,Milano v. Senato,NaN,NA
+2025-05-15,10320,Milano v. Senato,18,VA
+2025-05-16,10320,Milano v. Senato,16,VA
+2025-05-17,10320,Milano v. Senato,14,VA
+2025-05-18,10320,Milano v. Senato,13,VA
+2025-05-19,10320,Milano v. Senato,17,VA
+2025-05-20,10320,Milano v. Senato,17,VA
+2025-05-21,10320,Milano v. Senato,19,VA
+2025-05-22,10320,Milano v. Senato,7,VA
+2025-05-23,10320,Milano v. Senato,10,VA
+2025-05-24,10320,Milano v. Senato,12,VA
+2025-05-25,10320,Milano v. Senato,17,VA
+2025-05-26,10320,Milano v. Senato,16,VA
+2025-05-27,10320,Milano v. Senato,11,VA
+2025-05-28,10320,Milano v. Senato,16,VA
+2025-05-29,10320,Milano v. Senato,12,VA
+2025-05-30,10320,Milano v. Senato,27,VA
+2025-05-31,10320,Milano v. Senato,28,VA
+2025-06-01,10320,Milano v. Senato,22,VA
+2025-06-02,10320,Milano v. Senato,14,VA
+2025-06-03,10320,Milano v. Senato,19,VA
+2025-06-04,10320,Milano v. Senato,28,VA
+2025-06-05,10320,Milano v. Senato,21,VA
+2025-06-06,10320,Milano v. Senato,23,VA
+2025-06-07,10320,Milano v. Senato,24,VA
+2025-06-08,10320,Milano v. Senato,23,VA
+2025-06-09,10320,Milano v. Senato,39,VA
+2025-06-10,10320,Milano v. Senato,28,VA
+2025-06-11,10320,Milano v. Senato,44,VA
+2025-06-12,10320,Milano v. Senato,47,VA
+2025-06-13,10320,Milano v. Senato,48,VA
+2025-06-14,10320,Milano v. Senato,44,VA
+2025-06-15,10320,Milano v. Senato,26,VA
+2025-06-16,10320,Milano v. Senato,27,VA
+2025-06-17,10320,Milano v. Senato,12,VA
+2025-06-18,10320,Milano v. Senato,26,VA
+2025-06-19,10320,Milano v. Senato,29,VA
+2025-06-20,10320,Milano v. Senato,33,VA
+2025-06-21,10320,Milano v. Senato,22,VA
+2025-06-22,10320,Milano v. Senato,17,VA
+2025-06-23,10320,Milano v. Senato,17,VA
+2025-06-24,10320,Milano v. Senato,16,VA
+2025-06-25,10320,Milano v. Senato,27,VA
+2025-06-26,10320,Milano v. Senato,24,VA
+2025-06-27,10320,Milano v. Senato,18,VA
+2025-06-28,10320,Milano v. Senato,23,VA
+2025-06-29,10320,Milano v. Senato,24,VA
+2025-06-30,10320,Milano v. Senato,21,VA
+2025-07-01,10320,Milano v. Senato,27,VA
+2025-07-02,10320,Milano v. Senato,18,VA
+2025-07-03,10320,Milano v. Senato,22,VA
+2025-07-04,10320,Milano v. Senato,26,VA
+2025-07-05,10320,Milano v. Senato,18,VA
+2025-07-06,10320,Milano v. Senato,15,VA
+2025-07-07,10320,Milano v. Senato,14,VA
+2025-07-08,10320,Milano v. Senato,6,VA
+2025-07-09,10320,Milano v. Senato,14,VA
+2025-07-10,10320,Milano v. Senato,17,VA
+2025-07-11,10320,Milano v. Senato,16,VA
+2025-07-12,10320,Milano v. Senato,13,VA
+2025-07-13,10320,Milano v. Senato,13,VA
+2025-07-14,10320,Milano v. Senato,17,VA
+2025-07-15,10320,Milano v. Senato,20,VA
+2025-07-16,10320,Milano v. Senato,23,VA
+2025-07-17,10320,Milano v. Senato,21,VA
+2025-07-18,10320,Milano v. Senato,17,VA
+2025-07-19,10320,Milano v. Senato,23,VA
+2025-07-20,10320,Milano v. Senato,26,VA
+2025-07-21,10320,Milano v. Senato,14,VA
+2025-07-22,10320,Milano v. Senato,17,VA
+2025-07-23,10320,Milano v. Senato,22,VA
+2025-07-24,10320,Milano v. Senato,11,VA
+2025-07-25,10320,Milano v. Senato,NaN,NA
+2025-07-26,10320,Milano v. Senato,15,VA
+2025-07-27,10320,Milano v. Senato,10,VA
+2025-07-28,10320,Milano v. Senato,11,VA
+2025-07-29,10320,Milano v. Senato,13,VA
+2025-07-30,10320,Milano v. Senato,11,VA
+2025-07-31,10320,Milano v. Senato,19,VA
+2025-08-01,10320,Milano v. Senato,19,VA
+2025-08-02,10320,Milano v. Senato,7,VA
+2025-08-03,10320,Milano v. Senato,8,VA
+2025-08-04,10320,Milano v. Senato,15,VA
+2025-08-05,10320,Milano v. Senato,NaN,NA
+2025-08-06,10320,Milano v. Senato,20,VA
+2025-08-07,10320,Milano v. Senato,17,VA
+2025-08-08,10320,Milano v. Senato,27,VA
+2025-08-09,10320,Milano v. Senato,28,VA
+2025-08-10,10320,Milano v. Senato,29,VA
+2025-08-11,10320,Milano v. Senato,32,VA
+2025-08-12,10320,Milano v. Senato,37,VA
+2025-08-13,10320,Milano v. Senato,30,VA
+2025-08-14,10320,Milano v. Senato,32,VA
+2025-08-15,10320,Milano v. Senato,29,VA
+2025-08-16,10320,Milano v. Senato,17,VA
+2025-08-17,10320,Milano v. Senato,20,VA
+2025-08-18,10320,Milano v. Senato,24,VA
+2025-08-19,10320,Milano v. Senato,22,VA
+2025-08-20,10320,Milano v. Senato,25,VA
+2025-08-21,10320,Milano v. Senato,12,VA
+2025-08-22,10320,Milano v. Senato,15,VA
+2025-08-23,10320,Milano v. Senato,12,VA
+2025-08-24,10320,Milano v. Senato,12,VA
+2025-08-25,10320,Milano v. Senato,17,VA
+2025-08-26,10320,Milano v. Senato,18,VA
+2025-08-27,10320,Milano v. Senato,26,VA
+2025-08-28,10320,Milano v. Senato,18,VA
+2025-08-29,10320,Milano v. Senato,13,VA
+2025-08-30,10320,Milano v. Senato,7,VA
+2025-08-31,10320,Milano v. Senato,11,VA
+2025-09-01,10320,Milano v. Senato,17,VA
+2025-09-02,10320,Milano v. Senato,12,VA
+2025-09-03,10320,Milano v. Senato,17,VA
+2025-09-04,10320,Milano v. Senato,22,VA
+2025-09-05,10320,Milano v. Senato,19,VA
+2025-09-06,10320,Milano v. Senato,14,VA
+2025-09-07,10320,Milano v. Senato,19,VA
+2025-09-08,10320,Milano v. Senato,29,VA
+2025-09-09,10320,Milano v. Senato,39,VA
+2025-09-10,10320,Milano v. Senato,10,VA
+2025-09-11,10320,Milano v. Senato,21,VA
+2025-09-12,10320,Milano v. Senato,20,VA
+2025-09-13,10320,Milano v. Senato,NaN,assente
+2025-09-14,10320,Milano v. Senato,NaN,assente
+2025-09-15,10320,Milano v. Senato,NaN,assente
+2025-09-16,10320,Milano v. Senato,19,VA
+2025-09-17,10320,Milano v. Senato,16,VA
+2025-09-18,10320,Milano v. Senato,27,VA
+2025-09-19,10320,Milano v. Senato,44,VA
+2025-09-20,10320,Milano v. Senato,48,VA
+2025-09-21,10320,Milano v. Senato,27,VA
+2025-09-22,10320,Milano v. Senato,18,VA
+2025-09-23,10320,Milano v. Senato,20,VA
+2025-09-24,10320,Milano v. Senato,14,VA
+2025-09-25,10320,Milano v. Senato,15,VA
+2025-09-26,10320,Milano v. Senato,13,VA
+2025-09-27,10320,Milano v. Senato,11,VA
+2025-09-28,10320,Milano v. Senato,14,VA
+2025-09-29,10320,Milano v. Senato,NaN,NA
+2025-09-30,10320,Milano v. Senato,NaN,NA
+2025-10-01,10320,Milano v. Senato,NaN,NA
+2025-10-02,10320,Milano v. Senato,NaN,NA
+2025-10-03,10320,Milano v. Senato,NaN,NA
+2025-10-04,10320,Milano v. Senato,32,VA
+2025-10-05,10320,Milano v. Senato,11,VA
+2025-10-06,10320,Milano v. Senato,16,VA
+2025-10-07,10320,Milano v. Senato,34,VA
+2025-10-08,10320,Milano v. Senato,44,VA
+2025-10-09,10320,Milano v. Senato,61,VA
+2025-10-10,10320,Milano v. Senato,59,VA
+2025-10-11,10320,Milano v. Senato,63,VA
+2025-10-12,10320,Milano v. Senato,54,VA
+2025-10-13,10320,Milano v. Senato,47,VA
+2025-10-14,10320,Milano v. Senato,40,VA
+2025-10-15,10320,Milano v. Senato,31,VA
+2025-10-16,10320,Milano v. Senato,25,VA
+2025-10-17,10320,Milano v. Senato,28,VA
+2025-10-18,10320,Milano v. Senato,37,VA
+2025-10-19,10320,Milano v. Senato,36,VA
+2025-10-20,10320,Milano v. Senato,33,VA
+2025-10-21,10320,Milano v. Senato,19,VA
+2025-10-22,10320,Milano v. Senato,38,VA
+2025-10-23,10320,Milano v. Senato,33,VA
+2025-10-24,10320,Milano v. Senato,16,VA
+2025-10-25,10320,Milano v. Senato,18,VA
+2025-10-26,10320,Milano v. Senato,14,VA
+2025-10-27,10320,Milano v. Senato,18,VA
+2025-10-28,10320,Milano v. Senato,39,VA
+2025-10-29,10320,Milano v. Senato,47,VA
+2025-10-30,10320,Milano v. Senato,21,VA
+2025-10-31,10320,Milano v. Senato,17,VA
+2025-11-01,10320,Milano v. Senato,26,VA
+2025-11-02,10320,Milano v. Senato,27,VA
+2025-11-03,10320,Milano v. Senato,18,VA
+2025-11-04,10320,Milano v. Senato,28,VA
+2025-11-05,10320,Milano v. Senato,35,VA
+2025-11-06,10320,Milano v. Senato,43,VA
+2025-11-07,10320,Milano v. Senato,NaN,NA
+2025-11-08,10320,Milano v. Senato,44,VA
+2025-11-09,10320,Milano v. Senato,50,VA
+2025-11-10,10320,Milano v. Senato,53,VA
+2025-11-11,10320,Milano v. Senato,48,VA
+2025-11-12,10320,Milano v. Senato,42,VA
+2025-11-13,10320,Milano v. Senato,33,VA
+2025-11-14,10320,Milano v. Senato,78,VA
+2025-11-15,10320,Milano v. Senato,71,VA
+2025-11-16,10320,Milano v. Senato,32,VA
+2025-11-17,10320,Milano v. Senato,15,VA
+2025-11-18,10320,Milano v. Senato,11,VA
+2025-11-19,10320,Milano v. Senato,17,VA
+2025-11-20,10320,Milano v. Senato,21,VA
+2025-11-21,10320,Milano v. Senato,15,VA
+2025-11-22,10320,Milano v. Senato,12,VA
+2025-11-23,10320,Milano v. Senato,22,VA
+2025-11-24,10320,Milano v. Senato,15,VA
+2025-11-25,10320,Milano v. Senato,27,VA
+2025-11-26,10320,Milano v. Senato,32,VA
+2025-11-27,10320,Milano v. Senato,27,VA
+2025-11-28,10320,Milano v. Senato,43,VA
+2025-11-29,10320,Milano v. Senato,51,VA
+2025-11-30,10320,Milano v. Senato,52,VA
+2025-12-01,10320,Milano v. Senato,34,VA
+2025-12-02,10320,Milano v. Senato,40,VA
+2025-12-03,10320,Milano v. Senato,54,VA
+2025-12-04,10320,Milano v. Senato,32,VA
+2025-12-05,10320,Milano v. Senato,30,VA
+2025-12-06,10320,Milano v. Senato,36,VA
+2025-12-07,10320,Milano v. Senato,38,VA
+2025-12-08,10320,Milano v. Senato,47,VA
+2025-12-09,10320,Milano v. Senato,44,VA
+2025-12-10,10320,Milano v. Senato,54,VA
+2025-12-11,10320,Milano v. Senato,62,VA
+2025-12-12,10320,Milano v. Senato,44,VA
+2025-12-13,10320,Milano v. Senato,40,VA
+2025-12-14,10320,Milano v. Senato,47,VA
+2025-12-15,10320,Milano v. Senato,56,VA
+2025-12-16,10320,Milano v. Senato,36,VA
+2025-12-17,10320,Milano v. Senato,12,VA
+2025-12-18,10320,Milano v. Senato,26,VA
+2025-12-19,10320,Milano v. Senato,39,VA
+2025-12-20,10320,Milano v. Senato,57,VA
+2025-12-21,10320,Milano v. Senato,35,VA
+2025-12-22,10320,Milano v. Senato,29,VA
+2025-12-23,10320,Milano v. Senato,24,VA
+2025-12-24,10320,Milano v. Senato,15,VA
+2025-12-25,10320,Milano v. Senato,7,VA
+2025-12-26,10320,Milano v. Senato,10,VA
+2025-12-27,10320,Milano v. Senato,22,VA
+2025-12-28,10320,Milano v. Senato,27,VA
+2025-12-29,10320,Milano v. Senato,35,VA
+2025-12-30,10320,Milano v. Senato,41,VA
+2025-12-31,10320,Milano v. Senato,27,VA
+2025-01-01,6929,Merate v. Madonna di Loreto,86,VA
+2025-01-02,6929,Merate v. Madonna di Loreto,118,VA
+2025-01-03,6929,Merate v. Madonna di Loreto,48,VA
+2025-01-04,6929,Merate v. Madonna di Loreto,43,VA
+2025-01-05,6929,Merate v. Madonna di Loreto,57,VA
+2025-01-06,6929,Merate v. Madonna di Loreto,39,VA
+2025-01-07,6929,Merate v. Madonna di Loreto,23,VA
+2025-01-08,6929,Merate v. Madonna di Loreto,41,VA
+2025-01-09,6929,Merate v. Madonna di Loreto,22,VA
+2025-01-10,6929,Merate v. Madonna di Loreto,24,VA
+2025-01-11,6929,Merate v. Madonna di Loreto,31,VA
+2025-01-12,6929,Merate v. Madonna di Loreto,27,VA
+2025-01-13,6929,Merate v. Madonna di Loreto,37,VA
+2025-01-14,6929,Merate v. Madonna di Loreto,51,VA
+2025-01-15,6929,Merate v. Madonna di Loreto,59,VA
+2025-01-16,6929,Merate v. Madonna di Loreto,45,VA
+2025-01-17,6929,Merate v. Madonna di Loreto,43,VA
+2025-01-18,6929,Merate v. Madonna di Loreto,51,VA
+2025-01-19,6929,Merate v. Madonna di Loreto,27,VA
+2025-01-20,6929,Merate v. Madonna di Loreto,22,VA
+2025-01-21,6929,Merate v. Madonna di Loreto,30,VA
+2025-01-22,6929,Merate v. Madonna di Loreto,34,VA
+2025-01-23,6929,Merate v. Madonna di Loreto,26,VA
+2025-01-24,6929,Merate v. Madonna di Loreto,34,VA
+2025-01-25,6929,Merate v. Madonna di Loreto,36,VA
+2025-01-26,6929,Merate v. Madonna di Loreto,15,VA
+2025-01-27,6929,Merate v. Madonna di Loreto,11,VA
+2025-01-28,6929,Merate v. Madonna di Loreto,13,VA
+2025-01-29,6929,Merate v. Madonna di Loreto,29,VA
+2025-01-30,6929,Merate v. Madonna di Loreto,39,VA
+2025-01-31,6929,Merate v. Madonna di Loreto,32,VA
+2025-02-01,6929,Merate v. Madonna di Loreto,21,VA
+2025-02-02,6929,Merate v. Madonna di Loreto,24,VA
+2025-02-03,6929,Merate v. Madonna di Loreto,38,VA
+2025-02-04,6929,Merate v. Madonna di Loreto,51,VA
+2025-02-05,6929,Merate v. Madonna di Loreto,59,VA
+2025-02-06,6929,Merate v. Madonna di Loreto,48,VA
+2025-02-07,6929,Merate v. Madonna di Loreto,50,VA
+2025-02-08,6929,Merate v. Madonna di Loreto,38,VA
+2025-02-09,6929,Merate v. Madonna di Loreto,18,VA
+2025-02-10,6929,Merate v. Madonna di Loreto,28,VA
+2025-02-11,6929,Merate v. Madonna di Loreto,33,VA
+2025-02-12,6929,Merate v. Madonna di Loreto,26,VA
+2025-02-13,6929,Merate v. Madonna di Loreto,54,VA
+2025-02-14,6929,Merate v. Madonna di Loreto,27,VA
+2025-02-15,6929,Merate v. Madonna di Loreto,27,VA
+2025-02-16,6929,Merate v. Madonna di Loreto,32,VA
+2025-02-17,6929,Merate v. Madonna di Loreto,36,VA
+2025-02-18,6929,Merate v. Madonna di Loreto,47,VA
+2025-02-19,6929,Merate v. Madonna di Loreto,31,VA
+2025-02-20,6929,Merate v. Madonna di Loreto,64,VA
+2025-02-21,6929,Merate v. Madonna di Loreto,82,VA
+2025-02-22,6929,Merate v. Madonna di Loreto,107,VA
+2025-02-23,6929,Merate v. Madonna di Loreto,98,VA
+2025-02-24,6929,Merate v. Madonna di Loreto,85,VA
+2025-02-25,6929,Merate v. Madonna di Loreto,90,VA
+2025-02-26,6929,Merate v. Madonna di Loreto,43,VA
+2025-02-27,6929,Merate v. Madonna di Loreto,44,VA
+2025-02-28,6929,Merate v. Madonna di Loreto,34,VA
+2025-03-01,6929,Merate v. Madonna di Loreto,21,VA
+2025-03-02,6929,Merate v. Madonna di Loreto,27,VA
+2025-03-03,6929,Merate v. Madonna di Loreto,41,VA
+2025-03-04,6929,Merate v. Madonna di Loreto,51,VA
+2025-03-05,6929,Merate v. Madonna di Loreto,51,VA
+2025-03-06,6929,Merate v. Madonna di Loreto,42,VA
+2025-03-07,6929,Merate v. Madonna di Loreto,44,VA
+2025-03-08,6929,Merate v. Madonna di Loreto,47,VA
+2025-03-09,6929,Merate v. Madonna di Loreto,45,VA
+2025-03-10,6929,Merate v. Madonna di Loreto,29,VA
+2025-03-11,6929,Merate v. Madonna di Loreto,27,VA
+2025-03-12,6929,Merate v. Madonna di Loreto,13,VA
+2025-03-13,6929,Merate v. Madonna di Loreto,19,VA
+2025-03-14,6929,Merate v. Madonna di Loreto,10,VA
+2025-03-15,6929,Merate v. Madonna di Loreto,8,VA
+2025-03-16,6929,Merate v. Madonna di Loreto,13,VA
+2025-03-17,6929,Merate v. Madonna di Loreto,19,VA
+2025-03-18,6929,Merate v. Madonna di Loreto,15,VA
+2025-03-19,6929,Merate v. Madonna di Loreto,31,VA
+2025-03-20,6929,Merate v. Madonna di Loreto,43,VA
+2025-03-21,6929,Merate v. Madonna di Loreto,56,VA
+2025-03-22,6929,Merate v. Madonna di Loreto,36,VA
+2025-03-23,6929,Merate v. Madonna di Loreto,9,VA
+2025-03-24,6929,Merate v. Madonna di Loreto,19,VA
+2025-03-25,6929,Merate v. Madonna di Loreto,26,VA
+2025-03-26,6929,Merate v. Madonna di Loreto,27,VA
+2025-03-27,6929,Merate v. Madonna di Loreto,21,VA
+2025-03-28,6929,Merate v. Madonna di Loreto,21,VA
+2025-03-29,6929,Merate v. Madonna di Loreto,17,VA
+2025-03-30,6929,Merate v. Madonna di Loreto,15,VA
+2025-03-31,6929,Merate v. Madonna di Loreto,11,VA
+2025-04-01,6929,Merate v. Madonna di Loreto,20,VA
+2025-04-02,6929,Merate v. Madonna di Loreto,NaN,NA
+2025-04-03,6929,Merate v. Madonna di Loreto,NaN,NA
+2025-04-04,6929,Merate v. Madonna di Loreto,40,VA
+2025-04-05,6929,Merate v. Madonna di Loreto,40,VA
+2025-04-06,6929,Merate v. Madonna di Loreto,33,VA
+2025-04-07,6929,Merate v. Madonna di Loreto,31,VA
+2025-04-08,6929,Merate v. Madonna di Loreto,29,VA
+2025-04-09,6929,Merate v. Madonna di Loreto,71,VA
+2025-04-10,6929,Merate v. Madonna di Loreto,61,VA
+2025-04-11,6929,Merate v. Madonna di Loreto,45,VA
+2025-04-12,6929,Merate v. Madonna di Loreto,39,VA
+2025-04-13,6929,Merate v. Madonna di Loreto,17,VA
+2025-04-14,6929,Merate v. Madonna di Loreto,25,VA
+2025-04-15,6929,Merate v. Madonna di Loreto,13,VA
+2025-04-16,6929,Merate v. Madonna di Loreto,21,VA
+2025-04-17,6929,Merate v. Madonna di Loreto,11,VA
+2025-04-18,6929,Merate v. Madonna di Loreto,12,VA
+2025-04-19,6929,Merate v. Madonna di Loreto,15,VA
+2025-04-20,6929,Merate v. Madonna di Loreto,14,VA
+2025-04-21,6929,Merate v. Madonna di Loreto,12,VA
+2025-04-22,6929,Merate v. Madonna di Loreto,16,VA
+2025-04-23,6929,Merate v. Madonna di Loreto,22,VA
+2025-04-24,6929,Merate v. Madonna di Loreto,8,VA
+2025-04-25,6929,Merate v. Madonna di Loreto,9,VA
+2025-04-26,6929,Merate v. Madonna di Loreto,10,VA
+2025-04-27,6929,Merate v. Madonna di Loreto,11,VA
+2025-04-28,6929,Merate v. Madonna di Loreto,16,VA
+2025-04-29,6929,Merate v. Madonna di Loreto,25,VA
+2025-04-30,6929,Merate v. Madonna di Loreto,30,VA
+2025-05-01,6929,Merate v. Madonna di Loreto,23,VA
+2025-05-02,6929,Merate v. Madonna di Loreto,22,VA
+2025-05-03,6929,Merate v. Madonna di Loreto,22,VA
+2025-05-04,6929,Merate v. Madonna di Loreto,18,VA
+2025-05-05,6929,Merate v. Madonna di Loreto,11,VA
+2025-05-06,6929,Merate v. Madonna di Loreto,8,VA
+2025-05-07,6929,Merate v. Madonna di Loreto,10,VA
+2025-05-08,6929,Merate v. Madonna di Loreto,13,VA
+2025-05-09,6929,Merate v. Madonna di Loreto,12,VA
+2025-05-10,6929,Merate v. Madonna di Loreto,15,VA
+2025-05-11,6929,Merate v. Madonna di Loreto,14,VA
+2025-05-12,6929,Merate v. Madonna di Loreto,16,VA
+2025-05-13,6929,Merate v. Madonna di Loreto,12,VA
+2025-05-14,6929,Merate v. Madonna di Loreto,14,VA
+2025-05-15,6929,Merate v. Madonna di Loreto,22,VA
+2025-05-16,6929,Merate v. Madonna di Loreto,16,VA
+2025-05-17,6929,Merate v. Madonna di Loreto,15,VA
+2025-05-18,6929,Merate v. Madonna di Loreto,10,VA
+2025-05-19,6929,Merate v. Madonna di Loreto,18,VA
+2025-05-20,6929,Merate v. Madonna di Loreto,15,VA
+2025-05-21,6929,Merate v. Madonna di Loreto,18,VA
+2025-05-22,6929,Merate v. Madonna di Loreto,5,VA
+2025-05-23,6929,Merate v. Madonna di Loreto,10,VA
+2025-05-24,6929,Merate v. Madonna di Loreto,12,VA
+2025-05-25,6929,Merate v. Madonna di Loreto,16,VA
+2025-05-26,6929,Merate v. Madonna di Loreto,15,VA
+2025-05-27,6929,Merate v. Madonna di Loreto,9,VA
+2025-05-28,6929,Merate v. Madonna di Loreto,16,VA
+2025-05-29,6929,Merate v. Madonna di Loreto,13,VA
+2025-05-30,6929,Merate v. Madonna di Loreto,17,VA
+2025-05-31,6929,Merate v. Madonna di Loreto,27,VA
+2025-06-01,6929,Merate v. Madonna di Loreto,22,VA
+2025-06-02,6929,Merate v. Madonna di Loreto,17,VA
+2025-06-03,6929,Merate v. Madonna di Loreto,14,VA
+2025-06-04,6929,Merate v. Madonna di Loreto,21,VA
+2025-06-05,6929,Merate v. Madonna di Loreto,18,VA
+2025-06-06,6929,Merate v. Madonna di Loreto,18,VA
+2025-06-07,6929,Merate v. Madonna di Loreto,18,VA
+2025-06-08,6929,Merate v. Madonna di Loreto,23,VA
+2025-06-09,6929,Merate v. Madonna di Loreto,39,VA
+2025-06-10,6929,Merate v. Madonna di Loreto,27,VA
+2025-06-11,6929,Merate v. Madonna di Loreto,34,VA
+2025-06-12,6929,Merate v. Madonna di Loreto,39,VA
+2025-06-13,6929,Merate v. Madonna di Loreto,37,VA
+2025-06-14,6929,Merate v. Madonna di Loreto,31,VA
+2025-06-15,6929,Merate v. Madonna di Loreto,15,VA
+2025-06-16,6929,Merate v. Madonna di Loreto,8,VA
+2025-06-17,6929,Merate v. Madonna di Loreto,12,VA
+2025-06-18,6929,Merate v. Madonna di Loreto,21,VA
+2025-06-19,6929,Merate v. Madonna di Loreto,27,VA
+2025-06-20,6929,Merate v. Madonna di Loreto,26,VA
+2025-06-21,6929,Merate v. Madonna di Loreto,20,VA
+2025-06-22,6929,Merate v. Madonna di Loreto,11,VA
+2025-06-23,6929,Merate v. Madonna di Loreto,16,VA
+2025-06-24,6929,Merate v. Madonna di Loreto,17,VA
+2025-06-25,6929,Merate v. Madonna di Loreto,23,VA
+2025-06-26,6929,Merate v. Madonna di Loreto,21,VA
+2025-06-27,6929,Merate v. Madonna di Loreto,14,VA
+2025-06-28,6929,Merate v. Madonna di Loreto,14,VA
+2025-06-29,6929,Merate v. Madonna di Loreto,16,VA
+2025-06-30,6929,Merate v. Madonna di Loreto,24,VA
+2025-07-01,6929,Merate v. Madonna di Loreto,17,VA
+2025-07-02,6929,Merate v. Madonna di Loreto,14,VA
+2025-07-03,6929,Merate v. Madonna di Loreto,15,VA
+2025-07-04,6929,Merate v. Madonna di Loreto,NaN,NA
+2025-07-05,6929,Merate v. Madonna di Loreto,13,VA
+2025-07-06,6929,Merate v. Madonna di Loreto,5,VA
+2025-07-07,6929,Merate v. Madonna di Loreto,10,VA
+2025-07-08,6929,Merate v. Madonna di Loreto,7,VA
+2025-07-09,6929,Merate v. Madonna di Loreto,7,VA
+2025-07-10,6929,Merate v. Madonna di Loreto,16,VA
+2025-07-11,6929,Merate v. Madonna di Loreto,18,VA
+2025-07-12,6929,Merate v. Madonna di Loreto,14,VA
+2025-07-13,6929,Merate v. Madonna di Loreto,12,VA
+2025-07-14,6929,Merate v. Madonna di Loreto,12,VA
+2025-07-15,6929,Merate v. Madonna di Loreto,19,VA
+2025-07-16,6929,Merate v. Madonna di Loreto,19,VA
+2025-07-17,6929,Merate v. Madonna di Loreto,16,VA
+2025-07-18,6929,Merate v. Madonna di Loreto,13,VA
+2025-07-19,6929,Merate v. Madonna di Loreto,15,VA
+2025-07-20,6929,Merate v. Madonna di Loreto,16,VA
+2025-07-21,6929,Merate v. Madonna di Loreto,10,VA
+2025-07-22,6929,Merate v. Madonna di Loreto,14,VA
+2025-07-23,6929,Merate v. Madonna di Loreto,13,VA
+2025-07-24,6929,Merate v. Madonna di Loreto,7,VA
+2025-07-25,6929,Merate v. Madonna di Loreto,8,VA
+2025-07-26,6929,Merate v. Madonna di Loreto,7,VA
+2025-07-27,6929,Merate v. Madonna di Loreto,8,VA
+2025-07-28,6929,Merate v. Madonna di Loreto,10,VA
+2025-07-29,6929,Merate v. Madonna di Loreto,10,VA
+2025-07-30,6929,Merate v. Madonna di Loreto,8,VA
+2025-07-31,6929,Merate v. Madonna di Loreto,13,VA
+2025-08-01,6929,Merate v. Madonna di Loreto,12,VA
+2025-08-02,6929,Merate v. Madonna di Loreto,6,VA
+2025-08-03,6929,Merate v. Madonna di Loreto,7,VA
+2025-08-04,6929,Merate v. Madonna di Loreto,10,VA
+2025-08-05,6929,Merate v. Madonna di Loreto,12,VA
+2025-08-06,6929,Merate v. Madonna di Loreto,14,VA
+2025-08-07,6929,Merate v. Madonna di Loreto,13,VA
+2025-08-08,6929,Merate v. Madonna di Loreto,16,VA
+2025-08-09,6929,Merate v. Madonna di Loreto,19,VA
+2025-08-10,6929,Merate v. Madonna di Loreto,20,VA
+2025-08-11,6929,Merate v. Madonna di Loreto,21,VA
+2025-08-12,6929,Merate v. Madonna di Loreto,23,VA
+2025-08-13,6929,Merate v. Madonna di Loreto,27,VA
+2025-08-14,6929,Merate v. Madonna di Loreto,25,VA
+2025-08-15,6929,Merate v. Madonna di Loreto,18,VA
+2025-08-16,6929,Merate v. Madonna di Loreto,12,VA
+2025-08-17,6929,Merate v. Madonna di Loreto,14,VA
+2025-08-18,6929,Merate v. Madonna di Loreto,16,VA
+2025-08-19,6929,Merate v. Madonna di Loreto,16,VA
+2025-08-20,6929,Merate v. Madonna di Loreto,11,VA
+2025-08-21,6929,Merate v. Madonna di Loreto,9,VA
+2025-08-22,6929,Merate v. Madonna di Loreto,10,VA
+2025-08-23,6929,Merate v. Madonna di Loreto,9,VA
+2025-08-24,6929,Merate v. Madonna di Loreto,10,VA
+2025-08-25,6929,Merate v. Madonna di Loreto,11,VA
+2025-08-26,6929,Merate v. Madonna di Loreto,17,VA
+2025-08-27,6929,Merate v. Madonna di Loreto,19,VA
+2025-08-28,6929,Merate v. Madonna di Loreto,13,VA
+2025-08-29,6929,Merate v. Madonna di Loreto,7,VA
+2025-08-30,6929,Merate v. Madonna di Loreto,6,VA
+2025-08-31,6929,Merate v. Madonna di Loreto,8,VA
+2025-09-01,6929,Merate v. Madonna di Loreto,11,VA
+2025-09-02,6929,Merate v. Madonna di Loreto,5,VA
+2025-09-03,6929,Merate v. Madonna di Loreto,10,VA
+2025-09-04,6929,Merate v. Madonna di Loreto,11,VA
+2025-09-05,6929,Merate v. Madonna di Loreto,8,VA
+2025-09-06,6929,Merate v. Madonna di Loreto,9,VA
+2025-09-07,6929,Merate v. Madonna di Loreto,11,VA
+2025-09-08,6929,Merate v. Madonna di Loreto,17,VA
+2025-09-09,6929,Merate v. Madonna di Loreto,21,VA
+2025-09-10,6929,Merate v. Madonna di Loreto,9,VA
+2025-09-11,6929,Merate v. Madonna di Loreto,12,VA
+2025-09-12,6929,Merate v. Madonna di Loreto,13,VA
+2025-09-13,6929,Merate v. Madonna di Loreto,10,VA
+2025-09-14,6929,Merate v. Madonna di Loreto,11,VA
+2025-09-15,6929,Merate v. Madonna di Loreto,11,VA
+2025-09-16,6929,Merate v. Madonna di Loreto,13,VA
+2025-09-17,6929,Merate v. Madonna di Loreto,12,VA
+2025-09-18,6929,Merate v. Madonna di Loreto,15,VA
+2025-09-19,6929,Merate v. Madonna di Loreto,24,VA
+2025-09-20,6929,Merate v. Madonna di Loreto,19,VA
+2025-09-21,6929,Merate v. Madonna di Loreto,19,VA
+2025-09-22,6929,Merate v. Madonna di Loreto,8,VA
+2025-09-23,6929,Merate v. Madonna di Loreto,6,VA
+2025-09-24,6929,Merate v. Madonna di Loreto,6,VA
+2025-09-25,6929,Merate v. Madonna di Loreto,7,VA
+2025-09-26,6929,Merate v. Madonna di Loreto,8,VA
+2025-09-27,6929,Merate v. Madonna di Loreto,5,VA
+2025-09-28,6929,Merate v. Madonna di Loreto,6,VA
+2025-09-29,6929,Merate v. Madonna di Loreto,10,VA
+2025-09-30,6929,Merate v. Madonna di Loreto,18,VA
+2025-10-01,6929,Merate v. Madonna di Loreto,9,VA
+2025-10-02,6929,Merate v. Madonna di Loreto,10,VA
+2025-10-03,6929,Merate v. Madonna di Loreto,19,VA
+2025-10-04,6929,Merate v. Madonna di Loreto,35,VA
+2025-10-05,6929,Merate v. Madonna di Loreto,11,VA
+2025-10-06,6929,Merate v. Madonna di Loreto,NaN,assente
+2025-10-07,6929,Merate v. Madonna di Loreto,18,VA
+2025-10-08,6929,Merate v. Madonna di Loreto,33,VA
+2025-10-09,6929,Merate v. Madonna di Loreto,50,VA
+2025-10-10,6929,Merate v. Madonna di Loreto,50,VA
+2025-10-11,6929,Merate v. Madonna di Loreto,47,VA
+2025-10-12,6929,Merate v. Madonna di Loreto,46,VA
+2025-10-13,6929,Merate v. Madonna di Loreto,42,VA
+2025-10-14,6929,Merate v. Madonna di Loreto,NaN,NA
+2025-10-15,6929,Merate v. Madonna di Loreto,31,VA
+2025-10-16,6929,Merate v. Madonna di Loreto,16,VA
+2025-10-17,6929,Merate v. Madonna di Loreto,16,VA
+2025-10-18,6929,Merate v. Madonna di Loreto,50,VA
+2025-10-19,6929,Merate v. Madonna di Loreto,41,VA
+2025-10-20,6929,Merate v. Madonna di Loreto,39,VA
+2025-10-21,6929,Merate v. Madonna di Loreto,22,VA
+2025-10-22,6929,Merate v. Madonna di Loreto,36,VA
+2025-10-23,6929,Merate v. Madonna di Loreto,26,VA
+2025-10-24,6929,Merate v. Madonna di Loreto,15,VA
+2025-10-25,6929,Merate v. Madonna di Loreto,19,VA
+2025-10-26,6929,Merate v. Madonna di Loreto,10,VA
+2025-10-27,6929,Merate v. Madonna di Loreto,18,VA
+2025-10-28,6929,Merate v. Madonna di Loreto,33,VA
+2025-10-29,6929,Merate v. Madonna di Loreto,36,VA
+2025-10-30,6929,Merate v. Madonna di Loreto,14,VA
+2025-10-31,6929,Merate v. Madonna di Loreto,14,VA
+2025-11-01,6929,Merate v. Madonna di Loreto,22,VA
+2025-11-02,6929,Merate v. Madonna di Loreto,18,VA
+2025-11-03,6929,Merate v. Madonna di Loreto,17,VA
+2025-11-04,6929,Merate v. Madonna di Loreto,22,VA
+2025-11-05,6929,Merate v. Madonna di Loreto,NaN,assente
+2025-11-06,6929,Merate v. Madonna di Loreto,35,VA
+2025-11-07,6929,Merate v. Madonna di Loreto,33,VA
+2025-11-08,6929,Merate v. Madonna di Loreto,42,VA
+2025-11-09,6929,Merate v. Madonna di Loreto,46,VA
+2025-11-10,6929,Merate v. Madonna di Loreto,49,VA
+2025-11-11,6929,Merate v. Madonna di Loreto,38,VA
+2025-11-12,6929,Merate v. Madonna di Loreto,32,VA
+2025-11-13,6929,Merate v. Madonna di Loreto,32,VA
+2025-11-14,6929,Merate v. Madonna di Loreto,61,VA
+2025-11-15,6929,Merate v. Madonna di Loreto,78,VA
+2025-11-16,6929,Merate v. Madonna di Loreto,31,VA
+2025-11-17,6929,Merate v. Madonna di Loreto,12,VA
+2025-11-18,6929,Merate v. Madonna di Loreto,11,VA
+2025-11-19,6929,Merate v. Madonna di Loreto,21,VA
+2025-11-20,6929,Merate v. Madonna di Loreto,33,VA
+2025-11-21,6929,Merate v. Madonna di Loreto,20,VA
+2025-11-22,6929,Merate v. Madonna di Loreto,15,VA
+2025-11-23,6929,Merate v. Madonna di Loreto,25,VA
+2025-11-24,6929,Merate v. Madonna di Loreto,24,VA
+2025-11-25,6929,Merate v. Madonna di Loreto,25,VA
+2025-11-26,6929,Merate v. Madonna di Loreto,25,VA
+2025-11-27,6929,Merate v. Madonna di Loreto,30,VA
+2025-11-28,6929,Merate v. Madonna di Loreto,43,VA
+2025-11-29,6929,Merate v. Madonna di Loreto,41,VA
+2025-11-30,6929,Merate v. Madonna di Loreto,45,VA
+2025-12-01,6929,Merate v. Madonna di Loreto,40,VA
+2025-12-02,6929,Merate v. Madonna di Loreto,40,VA
+2025-12-03,6929,Merate v. Madonna di Loreto,43,VA
+2025-12-04,6929,Merate v. Madonna di Loreto,35,VA
+2025-12-05,6929,Merate v. Madonna di Loreto,27,VA
+2025-12-06,6929,Merate v. Madonna di Loreto,39,VA
+2025-12-07,6929,Merate v. Madonna di Loreto,29,VA
+2025-12-08,6929,Merate v. Madonna di Loreto,26,VA
+2025-12-09,6929,Merate v. Madonna di Loreto,35,VA
+2025-12-10,6929,Merate v. Madonna di Loreto,32,VA
+2025-12-11,6929,Merate v. Madonna di Loreto,40,VA
+2025-12-12,6929,Merate v. Madonna di Loreto,34,VA
+2025-12-13,6929,Merate v. Madonna di Loreto,36,VA
+2025-12-14,6929,Merate v. Madonna di Loreto,32,VA
+2025-12-15,6929,Merate v. Madonna di Loreto,42,VA
+2025-12-16,6929,Merate v. Madonna di Loreto,32,VA
+2025-12-17,6929,Merate v. Madonna di Loreto,18,VA
+2025-12-18,6929,Merate v. Madonna di Loreto,24,VA
+2025-12-19,6929,Merate v. Madonna di Loreto,47,VA
+2025-12-20,6929,Merate v. Madonna di Loreto,41,VA
+2025-12-21,6929,Merate v. Madonna di Loreto,32,VA
+2025-12-22,6929,Merate v. Madonna di Loreto,34,VA
+2025-12-23,6929,Merate v. Madonna di Loreto,25,VA
+2025-12-24,6929,Merate v. Madonna di Loreto,15,VA
+2025-12-25,6929,Merate v. Madonna di Loreto,15,VA
+2025-12-26,6929,Merate v. Madonna di Loreto,15,VA
+2025-12-27,6929,Merate v. Madonna di Loreto,24,VA
+2025-12-28,6929,Merate v. Madonna di Loreto,18,VA
+2025-12-29,6929,Merate v. Madonna di Loreto,36,VA
+2025-12-30,6929,Merate v. Madonna di Loreto,36,VA
+2025-12-31,6929,Merate v. Madonna di Loreto,34,VA
