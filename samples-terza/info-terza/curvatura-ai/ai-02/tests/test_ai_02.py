@@ -11,6 +11,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+import audit_dataset
 from audit_dataset import (
     SCHEMA_ARPA,
     SCHEMA_BANK,
@@ -337,6 +338,20 @@ def test_imputazione_con_gruppo_interamente_nan():
     assert sintetico["pm10_ug_m3"].isna().tolist() == [False, True, True, True]
 
 
+def test_imputazione_con_mediana_frazionaria_su_interi():
+    sintetico = pd.DataFrame(
+        {
+            "stazione": ["A", "A", "A", "B"],
+            "pm10_ug_m3": pd.Series([1, 2, pd.NA, pd.NA], dtype="Int64"),
+        }
+    )
+    istantanea = sintetico.copy()
+    imputata = imputa_mediana_per_gruppo(sintetico, "pm10_ug_m3", "stazione")
+    attese = pd.Series([1.0, 2.0, 1.5, pd.NA], name="pm10_ug_m3", dtype="Float64")
+    pd.testing.assert_series_equal(imputata["pm10_ug_m3"], attese)
+    pd.testing.assert_frame_equal(sintetico, istantanea)
+
+
 def test_imputazione_non_muta_input(arpa):
     istantanea = arpa.copy()
     imputata = imputa_mediana_per_gruppo(arpa, "pm10_ug_m3", "stazione")
@@ -464,7 +479,7 @@ def test_valida_schema_segna_colonne_tipi_e_sentinelle():
         "note: celle con la sentinella 'unknown' non dichiarata: 1",
     ]
     accettata = valida_schema(
-        tabella, ("data",), {}, {"stato": ("NA",), "note": ("unknown",)}
+        tabella, ("data",), {}, {"stato": (" NA ",), "note": ("unknown",)}
     )
     assert accettata == []
 
@@ -736,3 +751,24 @@ def test_pipeline_integrata_rifiuta_schema_non_valido(arpa, bank):
     bank_rotto = bank.rename(columns={"y": "esito"})
     with pytest.raises(ValueError, match="schema non valido: colonne mancanti: y"):
         pipeline_integrata(arpa, bank_rotto, None)
+
+
+def test_pipeline_integrata_rifiuta_numeri_letti_come_testo(arpa, bank, tmp_path):
+    bank_testuale = bank.astype({"age": str})
+    uscita = tmp_path / "audit"
+    with pytest.raises(ValueError, match="age: attesa una colonna numerica"):
+        pipeline_integrata(arpa, bank_testuale, uscita)
+    assert not uscita.exists()
+
+
+def test_pipeline_integrata_non_esporta_se_l_audit_fallisce(
+    arpa, bank, tmp_path, monkeypatch
+):
+    def audit_fallito(bank_pulito):
+        raise RuntimeError("audit non completato")
+
+    monkeypatch.setattr(audit_dataset, "audit_bank", audit_fallito)
+    uscita = tmp_path / "audit"
+    with pytest.raises(RuntimeError, match="audit non completato"):
+        pipeline_integrata(arpa, bank, uscita)
+    assert not uscita.exists()

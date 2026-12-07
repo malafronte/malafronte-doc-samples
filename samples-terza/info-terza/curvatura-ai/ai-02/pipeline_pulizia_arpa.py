@@ -75,11 +75,17 @@ def imputa_mediana_per_gruppo(
 
     La mediana viene calcolata con ``transform``, che la ripete su ogni riga del
     gruppo restando allineata all'indice. Un gruppo con tutti i valori mancanti
-    non ha una mediana: i suoi valori restano mancanti. ``df`` non cambia.
+    non ha una mediana: i suoi valori restano mancanti. Una colonna intera
+    su cui si imputa passa a ``Float64`` per conservare le mediane frazionarie.
+    ``df`` non cambia.
     """
     risultato = df.copy()
     mediana_del_gruppo = risultato.groupby(colonna_gruppo)[colonna].transform("median")
-    risultato[colonna] = risultato[colonna].fillna(mediana_del_gruppo)
+    misure = risultato[colonna]
+    da_imputare = misure.isna() & mediana_del_gruppo.notna()
+    if pd.api.types.is_integer_dtype(misure.dtype) and da_imputare.any():
+        misure = misure.astype("Float64")
+    risultato[colonna] = misure.fillna(mediana_del_gruppo)
     return risultato
 
 
@@ -88,7 +94,7 @@ def imputa_mediana_per_gruppo(
 
 def statistiche(serie: pd.Series) -> dict[str, float]:
     """Riassume una colonna numerica ignorando i valori mancanti."""
-    valide = serie.dropna()
+    valide = serie.dropna().astype("float64")
     return {
         "righe": float(len(serie)),
         "valide": float(len(valide)),

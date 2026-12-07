@@ -134,12 +134,13 @@ def valida_schema(
     tipi_attesi: dict[str, str] | None = None,
     sentinelle_dichiarate: dict[str, tuple[str, ...]] | None = None,
 ) -> list[str]:
-    """Verifica colonne obbligatorie, tipi convertibili e sentinelle dichiarate.
+    """Verifica colonne obbligatorie, tipi effettivi e sentinelle dichiarate.
 
     Restituisce l'elenco dei problemi trovati: una lista vuota dichiara la
     tabella pronta per l'analisi. In ``tipi_attesi`` ogni colonna è dichiarata
-    ``"numerico"`` oppure ``"testo"``: una colonna numerica letta come testo
-    viene segnalata se almeno un valore non si converte in numero. In
+    ``"numerico"`` oppure ``"testo"``. Una colonna con tipo atteso
+    ``"numerico"`` deve avere un tipo numerico anche se tutti i valori sono
+    convertibili: il controllo non modifica la tabella ricevuta. In
     ``sentinelle_dichiarate`` si elencano, per colonna, i codici sentinella
     attesi e accettati; ogni altro codice sentinella è un problema.
     """
@@ -163,6 +164,10 @@ def valida_schema(
                 problemi.append(
                     f"{colonna}: valori non convertibili in numero: {non_convertibili}"
                 )
+            else:
+                problemi.append(
+                    f"{colonna}: attesa una colonna numerica, trovato dtype {df[colonna].dtype}"
+                )
         if tipo == "testo" and not _colonna_di_testo(df[colonna]):
             problemi.append(
                 f"{colonna}: attesa una colonna di testo, trovato dtype {df[colonna].dtype}"
@@ -173,7 +178,8 @@ def valida_schema(
             continue
         valori = normalizza_testo(df[colonna], minuscole=True).dropna()
         dichiarate = {
-            codice.lower() for codice in sentinelle_dichiarate.get(colonna, ())
+            codice.strip().lower()
+            for codice in sentinelle_dichiarate.get(colonna, ())
         }
         for sentinella in sorted(SENTINELLE_TESTUALI):
             celle = int((valori == sentinella).sum())
@@ -465,7 +471,8 @@ def pipeline_integrata(
     2. scarta le righe ARPA senza misura e ricodifica le sentinelle di Bank
        Marketing (``"unknown"`` e ``pdays == -1``);
     3. misura righe e celle mancanti prima e dopo;
-    4. calcola le tabelle di audit delle due tabelle pulite;
+    4. calcola le tabelle di audit dell'estratto ARPA originale e della
+       tabella Bank Marketing ricodificata;
     5. con ``cartella_uscita`` scrive i due CSV puliti e il report JSON dei
        conteggi, tutti in UTF-8 senza BOM.
     """
@@ -518,6 +525,7 @@ def pipeline_integrata(
             },
         ]
     )
+    audit = {"arpa": audit_arpa(arpa), "bank": audit_bank(bank_pulito)}
     if cartella_uscita is not None:
         esporta_csv(arpa_pulito, cartella_uscita / "arpa_pm10_pulito.csv")
         esporta_csv(bank_pulito, cartella_uscita / "bank_ricodificato.csv")
@@ -526,7 +534,7 @@ def pipeline_integrata(
         "arpa_pulito": arpa_pulito,
         "bank_pulito": bank_pulito,
         "misure": misure,
-        "audit": {"arpa": audit_arpa(arpa), "bank": audit_bank(bank_pulito)},
+        "audit": audit,
     }
 
 
