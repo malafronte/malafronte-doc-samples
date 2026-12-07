@@ -13,6 +13,8 @@ lab-ai-03/
 ├── uv.lock               # versioni bloccate
 ├── src/
 │   └── audit_lab.py      # STARTER: le funzioni da completare sollevano NotImplementedError
+├── soluzioni/
+│   └── audit_lab.py      # soluzione di riferimento: le dieci funzioni completate
 └── tests/
     └── test_lab_03.py    # casi pubblici LABAI03-01 … LABAI03-10
 ```
@@ -34,6 +36,15 @@ uv run ruff format --check .
 `NotImplementedError`); `ruff check .` e `ruff format --check .` terminano senza errori.
 
 **Esito atteso a completamento avvenuto:** `10 passed` e i controlli Ruff senza errori.
+
+**Soluzione di riferimento.** `soluzioni/audit_lab.py` è una possibile realizzazione completa delle dieci funzioni.
+La suite la verifica senza sostituire lo starter in `src/`:
+
+```powershell
+uv run pytest -q -o pythonpath=soluzioni
+```
+
+**Esito atteso con la soluzione di riferimento:** `10 passed`.
 
 ## Che cosa si completa
 
