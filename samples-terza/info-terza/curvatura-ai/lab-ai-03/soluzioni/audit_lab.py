@@ -2,10 +2,10 @@
 
 Soluzione di riferimento del laboratorio guidato LAB-AI-03 della Curvatura AI:
 una possibile realizzazione completa delle dieci funzioni dello starter
-`src/audit_lab.py`, del quale riprende costanti e percorsi; il contratto di ogni
-funzione resta nel docstring dello starter. I dieci casi pubblici in
-`tests/test_lab_03.py` (LABAI03-01 … LABAI03-10) passano con questo modulo al
-posto dello starter, senza modificare `src/`:
+`src/audit_lab.py`, del quale riprende costanti, percorsi e docstring di
+contratto. I dieci casi pubblici in `tests/test_lab_03.py` (LABAI03-01 …
+LABAI03-10) passano con questo modulo al posto dello starter, senza modificare
+`src/`:
 
     uv run pytest -q -o pythonpath=soluzioni
 
@@ -33,6 +33,13 @@ MILANO = "Milano v. Senato"
 
 
 def carica_arpa(percorso: Path = PERCORSO_ARPA) -> pd.DataFrame:
+    """Legge l'estratto ARPA con separatore `,` e codifica UTF-8.
+
+    La lettura deve conservare la sigla `NA` della colonna `stato` come categoria
+    e riconoscere come valore mancante soltanto il testo `NaN` della misura.
+    Risultato atteso: forma `(730, 5)`, 15 righe con `stato == "NA"` e 20 valori
+    mancanti in `pm10_ug_m3`.
+    """
     return pd.read_csv(
         percorso,
         sep=",",
@@ -43,10 +50,22 @@ def carica_arpa(percorso: Path = PERCORSO_ARPA) -> pd.DataFrame:
 
 
 def carica_studenti(percorso: Path = PERCORSO_STUDENTI) -> pd.DataFrame:
+    """Legge l'estratto Student Performance con separatore `;` e codifica UTF-8.
+
+    Risultato atteso: forma `(649, 18)`, `G3` di tipo intero, nessun valore
+    mancante.
+    """
     return pd.read_csv(percorso, sep=";", encoding="utf-8")
 
 
 def ispeziona(df: pd.DataFrame) -> dict:
+    """Riassume forma, tipi e valori mancanti di una tabella.
+
+    Restituisce un dizionario con le chiavi:
+    `righe` (intero), `colonne` (intero), `tipi` (dizionario colonna → nome del
+    dtype come stringa) e `mancanti` (dizionario colonna → numero di valori
+    mancanti, solo per le colonne con almeno un mancante).
+    """
     mancanti = df.isna().sum()
     return {
         "righe": len(df),
@@ -57,6 +76,7 @@ def ispeziona(df: pd.DataFrame) -> dict:
 
 
 def conta_sentinelle(df: pd.DataFrame, sentinelle: tuple = SENTINELLE) -> int:
+    """Conta le celle esattamente uguali a una delle sentinelle (testo o numero)."""
     totale = 0
     for colonna in df.columns:
         for sentinella in sentinelle:
@@ -65,6 +85,10 @@ def conta_sentinelle(df: pd.DataFrame, sentinelle: tuple = SENTINELLE) -> int:
 
 
 def rimuovi_mancanti(df: pd.DataFrame, colonna: str) -> pd.DataFrame:
+    """Copia della tabella senza le righe con valore mancante in `colonna`.
+
+    L'indice del risultato è rinumerato da `0`; la tabella ricevuta non cambia.
+    """
     return df.dropna(subset=[colonna]).reset_index(drop=True)
 
 
@@ -77,6 +101,13 @@ def _mediana(ordinati: list[float]) -> float:
 
 
 def quartili(valori: list[float]) -> dict[str, float]:
+    """Primo quartile, mediana e terzo quartile con le mediane delle due metà.
+
+    Con `n` dispari la mediana entra in entrambe le metà; con `n` pari le metà
+    hanno la stessa lunghezza. Lista vuota: sollevare `ValueError`. Chiavi del
+    risultato: `q1`, `mediana`, `q3`. Non usare funzioni statistiche di NumPy o
+    Pandas: servono `sorted`, indici e mediana.
+    """
     ordinati = sorted(valori)
     n = len(ordinati)
     if n == 0:
@@ -94,6 +125,11 @@ def quartili(valori: list[float]) -> dict[str, float]:
 
 
 def outlier_iqr(valori: list[float], k: float = FATTORE_IQR) -> list[int]:
+    """Posizioni dei valori minori di Q1 - k·IQR o maggiori di Q3 + k·IQR.
+
+    Lista vuota: sollevare `ValueError`. Una lista con uno, due o tre valori non
+    produce valori anomali.
+    """
     q = quartili(valori)
     iqr = q["q3"] - q["q1"]
     sotto, sopra = q["q1"] - k * iqr, q["q3"] + k * iqr
@@ -101,6 +137,13 @@ def outlier_iqr(valori: list[float], k: float = FATTORE_IQR) -> list[int]:
 
 
 def istogramma(valori: list[float], k: int) -> dict[str, list[float]]:
+    """Conteggi in `k` intervalli uniformi fra minimo e massimo.
+
+    Ogni intervallo è chiuso a sinistra e aperto a destra; l'ultimo include anche
+    il valore massimo. Chiavi del risultato: `conteggi` (lista di `k` interi) ed
+    `estremi` (lista di `k + 1` estremi). `k` minore di 1 o lista vuota:
+    sollevare `ValueError`.
+    """
     if k < 1 or not valori:
         raise ValueError("k deve essere almeno 1 e la lista non vuota")
     minimo, massimo = min(valori), max(valori)
@@ -121,6 +164,13 @@ def istogramma(valori: list[float], k: int) -> dict[str, list[float]]:
 def scheda_audit(
     df: pd.DataFrame, colonne: list[str], soglia_quota: float = 10.0
 ) -> pd.DataFrame:
+    """Categorie sottorappresentate: quota sul totale delle righe sotto `soglia_quota`.
+
+    Restituisce un `DataFrame` con le colonne `colonna`, `categoria`, `righe` e
+    `quota_pct` (arrotondata a due decimali), ordinato per colonna e poi per quota
+    crescente. Senza categorie sotto soglia restituisce una tabella vuota con le
+    quattro colonne.
+    """
     colonne_uscita = ["colonna", "categoria", "righe", "quota_pct"]
     righe = []
     for colonna in colonne:
@@ -145,6 +195,15 @@ def scheda_audit(
 
 
 def figura_eda(arpa: pd.DataFrame, percorso_png: Path) -> Path:
+    """Genera la scheda grafica EDA a tre pannelli e la salva in `percorso_png`.
+
+    Pannelli affiancati (`1 × 3`): istogramma del PM10 valido, boxplot del PM10 per
+    stazione e serie giornaliera di Milano v. Senato con la soglia di 50 µg/m³.
+    Ogni pannello ha titolo, assi con unità di misura e griglia. La funzione usa il
+    modello `Figure`/`Axes`, salva con `fig.savefig(..., dpi=150, bbox_inches="tight")`,
+    chiama `plt.close(fig)` e restituisce il percorso del file. Non deve chiamare
+    `plt.show()` né modificare la tabella ricevuta.
+    """
     percorso_png = Path(percorso_png)
     percorso_png.parent.mkdir(parents=True, exist_ok=True)
     stazioni = sorted(arpa["stazione"].unique())
