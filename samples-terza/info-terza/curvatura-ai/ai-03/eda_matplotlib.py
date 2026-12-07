@@ -25,7 +25,6 @@ MILANO = "Milano v. Senato"
 MERATE = "Merate v. Madonna di Loreto"
 SOGLIA_PM10 = 50.0
 FATTORE_IQR = 1.5
-TOLLERANZA_INTERVALLO = 1e-9
 ATTIVITA_HAR = {
     1: "camminata",
     2: "salita scale",
@@ -164,29 +163,36 @@ def istogramma(valori: list[float], k: int) -> dict[str, list[float]]:
 
     Ogni intervallo è chiuso a sinistra e aperto a destra, tranne l'ultimo che
     include anche il valore massimo. La somma dei conteggi è il numero di valori.
-    L'indice dell'intervallo si calcola in virgola mobile: un valore che per la
-    regola precedente cade sull'estremo sinistro di un intervallo può risultare
-    di poco inferiore per arrotondamento (per esempio `0.3 / 0.1` vale
-    `2.9999999999999996`), quindi al quoziente si somma una tolleranza piccola
-    prima di troncarlo. Senza la tolleranza anche `numpy.histogram` colloca
-    quei valori nell'intervallo precedente.
+    La ricerca binaria confronta ogni valore con gli stessi estremi restituiti.
+    Se minimo e massimo coincidono, tutti i valori vanno nel primo intervallo.
     """
     if k < 1:
         raise ValueError("k deve essere almeno 1")
     if not valori:
         raise ValueError("la lista è vuota: l'istogramma non è definito")
     minimo, massimo = min(valori), max(valori)
-    ampiezza = (massimo - minimo) / k
-    conteggi = [0] * k
-    estremi = [minimo + ampiezza * i for i in range(k + 1)]
-    for v in valori:
-        if ampiezza == 0:
-            indice = 0
-        elif v == massimo:
-            indice = k - 1
+    estremi = [minimo]
+    for i in range(1, k):
+        quota = i / k
+        if minimo < 0 < massimo:
+            estremo = minimo * (1 - quota) + massimo * quota
         else:
-            indice = int((v - minimo) / ampiezza + TOLLERANZA_INTERVALLO)
-        conteggi[indice] += 1
+            estremo = minimo + (massimo - minimo) * quota
+        estremi.append(estremo)
+    estremi.append(massimo)
+    conteggi = [0] * k
+    if minimo == massimo:
+        conteggi[0] = len(valori)
+    else:
+        for valore in valori:
+            sinistra, destra = 0, k - 1
+            while sinistra < destra:
+                centro = (sinistra + destra) // 2
+                if valore < estremi[centro + 1]:
+                    destra = centro
+                else:
+                    sinistra = centro + 1
+            conteggi[sinistra] += 1
     n = len(valori)
     return {
         "conteggi": conteggi,

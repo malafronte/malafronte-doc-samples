@@ -102,6 +102,9 @@ def test_labai03_06_istogramma_per_intervalli():
     assert risultato["estremi"] == pytest.approx([1, 2.8, 4.6, 6.4, 8.2, 10])
     assert istogramma([0, 0, 0], 4)["conteggi"] == [3, 0, 0, 0]
     assert istogramma([0, 20], 4)["conteggi"] == [1, 0, 0, 1]
+    assert istogramma([0, 0.4999999999, 1], 2)["conteggi"] == [2, 1]
+    assert istogramma([0, 0.9999999999, 1], 2)["conteggi"] == [1, 2]
+    assert istogramma([0, 0.9], 3)["estremi"][-1] == 0.9
     assenze = [float(v) for v in carica_studenti()["absences"]]
     assert istogramma(assenze, 5)["conteggi"] == [527, 90, 24, 5, 3]
     with pytest.raises(ValueError):

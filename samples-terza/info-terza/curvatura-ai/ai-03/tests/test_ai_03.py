@@ -4,6 +4,7 @@ I grafici si generano senza finestre: il backend `Agg` viene selezionato prima
 di importare `pyplot`, come in uno script batch.
 """
 
+from io import BytesIO
 from pathlib import Path
 
 import matplotlib
@@ -159,7 +160,7 @@ def test_istogramma_conserva_il_totale_e_include_il_massimo():
     risultato = istogramma([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 5)
     assert risultato["conteggi"] == [2, 2, 2, 2, 2]
     assert sum(risultato["conteggi"]) == 10
-    assert risultato["estremi"] == [1, 2.8, 4.6, 6.4, 8.2, 10]
+    assert risultato["estremi"] == pytest.approx([1, 2.8, 4.6, 6.4, 8.2, 10])
     assert sum(risultato["frequenze_relative"]) == pytest.approx(1.0)
     singolo = istogramma([0, 0, 0], 4)
     assert singolo["conteggi"] == [3, 0, 0, 0]
@@ -181,11 +182,14 @@ def test_istogramma_coincide_con_numpy_histogram():
 
 def test_istogramma_sugli_estremi_in_virgola_mobile():
     decimi = [i / 10 for i in range(11)]
-    # `0.3 / 0.1` vale `2.9999999999999996`: senza tolleranza 0.3, 0.6 e 0.9
-    # cadrebbero nell'intervallo precedente, come fa `numpy.histogram`.
-    assert istogramma(decimi, 10)["conteggi"] == [1] * 9 + [2]
+    esplicito = istogramma(decimi, 10)
+    assert esplicito["estremi"] == decimi
+    assert esplicito["conteggi"] == [1] * 9 + [2]
     assert np.histogram(decimi, bins=10)[0].tolist() != [1] * 9 + [2]
     assert istogramma([0.5, 0.5, 0.25, 0.75], 4)["conteggi"] == [1, 0, 2, 1]
+    assert istogramma([0, 0.4999999999, 1], 2)["conteggi"] == [2, 1]
+    assert istogramma([0, 0.9999999999, 1], 2)["conteggi"] == [1, 2]
+    assert istogramma([0, 0.9], 3)["estremi"][-1] == 0.9
 
 
 # --- Grafici senza finestre ---
@@ -209,11 +213,18 @@ def test_figure_non_vuote_e_chiuse():
 
 def test_salva_figura_scrive_file_e_chiude(tmp_path: Path):
     fig = figura_linea([0, 1, 2], [2, 3, 5])
+    assert fig.axes[0].lines[0].get_ydata().tolist() == [2, 3, 5]
+    atteso = BytesIO()
+    fig.savefig(atteso, format="png", dpi=150, bbox_inches="tight")
     uscita = salva_figura(fig, tmp_path / "grafici" / "linea.png")
-    assert uscita.exists() and uscita.stat().st_size > 1000
+    assert uscita.read_bytes() == atteso.getvalue()
     assert plt.get_fignums() == []
-    svg = salva_figura(figura_barre(["a"], [1.0]), tmp_path / "barre.svg")
-    assert "<svg" in svg.read_text(encoding="utf-8")
+    fig = figura_barre(["a"], [1.0])
+    fig.axes[0].patches[0].set_gid("barra-a")
+    svg = salva_figura(fig, tmp_path / "barre.svg")
+    contenuto = svg.read_text(encoding="utf-8")
+    assert "<svg" in contenuto and 'id="barra-a"' in contenuto
+    assert plt.get_fignums() == []
 
 
 def test_le_funzioni_di_grafico_non_modificano_i_dati():

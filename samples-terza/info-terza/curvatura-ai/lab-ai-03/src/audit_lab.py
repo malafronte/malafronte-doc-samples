@@ -95,7 +95,9 @@ def istogramma(valori: list[float], k: int) -> dict[str, list[float]]:
     Ogni intervallo è chiuso a sinistra e aperto a destra; l'ultimo include anche
     il valore massimo. Chiavi del risultato: `conteggi` (lista di `k` interi) ed
     `estremi` (lista di `k + 1` estremi). `k` minore di 1 o lista vuota:
-    sollevare `ValueError`.
+    sollevare `ValueError`. Se tutti i valori coincidono, vanno nel primo
+    intervallo. L'appartenenza si decide confrontando i valori con gli estremi
+    restituiti.
     """
     raise NotImplementedError("Completare istogramma: vedere il docstring")
 
@@ -119,8 +121,9 @@ def figura_eda(arpa: pd.DataFrame, percorso_png: Path) -> Path:
     Pannelli affiancati (`1 × 3`): istogramma del PM10 valido, boxplot del PM10 per
     stazione e serie giornaliera di Milano v. Senato con la soglia di 50 µg/m³.
     Ogni pannello ha titolo, assi con unità di misura e griglia. La funzione usa il
-    modello `Figure`/`Axes`, salva con `fig.savefig(..., dpi=150, bbox_inches="tight")`,
-    chiama `plt.close(fig)` e restituisce il percorso del file. Non deve chiamare
-    `plt.show()` né modificare la tabella ricevuta.
+    modello `Figure`/`Axes`, crea la directory di destinazione se manca, salva con
+    `fig.savefig(..., dpi=150, bbox_inches="tight")`, chiama `plt.close(fig)` e
+    restituisce il percorso del file. Non deve chiamare `plt.show()` né modificare
+    la tabella ricevuta.
     """
     raise NotImplementedError("Completare figura_eda: vedere il docstring")
