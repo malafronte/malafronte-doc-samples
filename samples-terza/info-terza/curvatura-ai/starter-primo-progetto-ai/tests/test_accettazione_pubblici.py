@@ -63,7 +63,8 @@ def test_ai_a01_vocabolario_condiviso() -> None:
 
 
 def test_ai_a02_configurazione_sicura(monkeypatch: pytest.MonkeyPatch) -> None:
-    """AI-A02 — .env letto con nomi di variabili, chiave mai mostrata, segnaposto rifiutati."""
+    """AI-A02 — variabili di prova, chiave mascherata, valori mancanti e segnaposto rifiutati."""
+    monkeypatch.setenv("PYTHON_DOTENV_DISABLED", "1")
     monkeypatch.setenv("AI_BASE_URL", "https://servizio-prova.local/v1")
     monkeypatch.setenv("AI_MODEL", "modello-prova")
     monkeypatch.setenv("AI_API_KEY", "chiave-prova-123456")
@@ -223,29 +224,41 @@ def test_ai_a11_nessuna_sovrascrittura_su_fallimento(tmp_path: Path) -> None:
 
 
 def test_ai_a12_nessun_segreto_nel_progetto() -> None:
-    """AI-A12 — nessun .env nel progetto, .gitignore lo esclude, .env.example ai segnaposto."""
+    """AI-A12 — configurazione locale ignorata, nessun .env tracciato, esempio ai segnaposto."""
     radice = Path(__file__).resolve().parents[1]
-    esclusi = {".venv", "__pycache__", ".pytest_cache", ".ruff_cache"}
-    trovati = [
-        percorso
-        for percorso in radice.rglob(".env*")
-        if percorso.is_file()
-        and percorso.name != ".env.example"
-        and not (esclusi & set(percorso.parts))
-    ]
-    assert trovati == [], "il file .env con i valori reali non va mai committato"
-
-    gitignore = (radice / ".gitignore").read_text(encoding="utf-8")
-    assert ".env" in gitignore
+    regole = (radice / ".gitignore").read_text(encoding="utf-8").splitlines()
+    assert ".env" in regole
+    repository = subprocess.run(
+        ["git", "rev-parse", "--is-inside-work-tree"],
+        cwd=radice,
+        capture_output=True,
+    )
+    # Una copia estratta senza metadati Git consente solo il controllo dei file forniti.
+    if repository.stdout.strip() == b"true":
+        ignorato = subprocess.run(
+            ["git", "check-ignore", "--no-index", "--quiet", "--", ".env"],
+            cwd=radice,
+        )
+        assert ignorato.returncode == 0, "il file .env locale deve essere ignorato"
+        tracciati = subprocess.check_output(["git", "ls-files", "-z", "--", "."], cwd=radice)
+        for percorso in os.fsdecode(tracciati).split("\0"):
+            nome = Path(percorso).name
+            assert nome == ".env.example" or not (nome == ".env" or nome.startswith(".env.")), (
+                "Git traccia un file di configurazione locale"
+            )
 
     esempio = (radice / ".env.example").read_text(encoding="utf-8")
-    valori_ammessi = {"", "INSERIRE_CHIAVE_PERSONALE", "nome-modello"}
+    attesi = {
+        "AI_BASE_URL": "https://api.example.org/v1",
+        "AI_MODEL": "nome-modello",
+        "AI_API_KEY": "INSERIRE_CHIAVE_PERSONALE",
+    }
     for riga in esempio.splitlines():
         if not riga.strip() or riga.lstrip().startswith("#"):
             continue
         nome, separatore, valore = riga.partition("=")
-        assert separatore == "=", f"riga di .env.example non nel formato NOME=valore: {riga}"
-        assert nome.startswith("AI_"), f"variabile fuori convenzione: {riga}"
-        assert valore.strip() in valori_ammessi or "api.example.org" in valore, (
-            f".env.example contiene un valore che non è un segnaposto: {riga}"
-        )
+        if not separatore or nome not in attesi:
+            pytest.fail("in .env.example c'è un campo sconosciuto o ripetuto", pytrace=False)
+        if valore.strip() != attesi.pop(nome):
+            pytest.fail(f"{nome}: usare il segnaposto fornito", pytrace=False)
+    assert not attesi, "in .env.example mancano uno o più segnaposto"

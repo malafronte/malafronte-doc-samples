@@ -52,6 +52,12 @@ uv run python -m progetto_ai stato
 | moduli di dominio propri | Da creare | Classi del dominio scelto, strategie e UML (AI-R02–AI-R04) |
 | `dati/` | Da creare | Copia locale dell'estratto scelto, documentata in `DATASET_CARD.md` |
 
+In AI-M4 si verifica lo stub con AI-A06; AI-A09 e AI-A11 sono prove
+d'integrazione da eseguire in AI-M5, quando è disponibile anche la validazione.
+AI-A12 controlla le regole di esclusione, i file tracciati (in una copia Git)
+e i segnaposto del modello `.env.example`. Un `.env` locale ignorato è ammesso;
+la verifica dei valori nei sorgenti e nella cronologia fa parte di AI-R12.
+
 Il contributo dello starter (contratti, casi pubblici, comando di stato)
 è dichiarato nella rubrica della consegna e non sostituisce
 progettazione, integrazione e spiegazione personale.
