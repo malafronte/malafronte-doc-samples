@@ -136,10 +136,11 @@ SISTEMA_SPAM = (
 def estrai_json(testo: str) -> object:
     """Estrae e decodifica il primo oggetto JSON da una risposta testuale.
 
-    Se il testo racchiude il JSON in un recinto Markdown (` ```json ... ``` `)
-    viene preso soltanto il contenuto del recinto; altrimenti il testo viene
-    usato intero dopo la rimozione degli spazi ai bordi. Un testo privo di
-    JSON valido solleva `RispostaModelloNonValida`.
+    Se il testo racchiude il JSON in un delimitatore di blocco di codice
+    Markdown (` ```json ... ``` `) viene preso soltanto il contenuto del
+    delimitatore; altrimenti il testo viene usato intero dopo la rimozione
+    degli spazi ai bordi. Un testo privo di JSON valido solleva
+    `RispostaModelloNonValida`.
     """
     testo_pulito = testo.strip()
     corrispondenza = re.search(

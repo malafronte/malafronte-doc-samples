@@ -148,11 +148,12 @@ SISTEMA_SPAM = (
 def estrai_json(testo: str) -> object:
     """Estrae e decodifica il primo oggetto JSON da una risposta testuale.
 
-    Se il testo racchiude il JSON in un recinto Markdown (` ```json ... ``` `)
-    si prenda soltanto il contenuto del recinto; altrimenti si usi il testo
-    intero dopo la rimozione degli spazi ai bordi. Con `json.loads` si
-    decodifichi il testo; un JSON malformato o assente solleva
-    `RispostaModelloNonValida` con il motivo della decodifica fallita.
+    Se il testo racchiude il JSON in un delimitatore di blocco di codice
+    Markdown (` ```json ... ``` `) si prenda soltanto il contenuto del
+    delimitatore; altrimenti si usi il testo intero dopo la rimozione
+    degli spazi ai bordi. Con `json.loads` si decodifichi il testo; un JSON
+    malformato o assente solleva `RispostaModelloNonValida` con il motivo
+    della decodifica fallita.
     """
     raise NotImplementedError("Completare estrai_json: vedere il docstring")
 
