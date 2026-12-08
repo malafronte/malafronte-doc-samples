@@ -1,0 +1,13 @@
+[project]
+name = "info-terza-lab-ai-04"
+version = "0.1.0"
+description = "LAB-AI-04: dal classificatore esplicito k-NN alla matrice di confusione"
+requires-python = ">=3.13"
+dependencies = ["numpy>=2.2,<3", "pandas>=2.2", "scikit-learn>=1.6"]
+
+[dependency-groups]
+dev = ["pytest>=8.4,<10", "ruff>=0.11,<1"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
