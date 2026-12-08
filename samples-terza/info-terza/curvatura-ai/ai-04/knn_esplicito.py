@@ -142,13 +142,15 @@ class ClassificatoreKNN:
 
     def adatta(self, X: np.ndarray, y: np.ndarray | list) -> "ClassificatoreKNN":
         """Conserva i dati di addestramento e l'ordine crescente delle etichette."""
-        self._X = np.array(X, dtype=float, copy=True)
-        if self._X.ndim != 2:
+        feature = np.array(X, dtype=float, copy=True)
+        if feature.ndim != 2:
             raise ValueError("X deve essere una matrice a due dimensioni")
-        self._y = np.asarray(y)
-        if len(self._y) != len(self._X):
+        etichette = np.array(y, copy=True)
+        if len(etichette) != len(feature):
             raise ValueError("X e y devono avere lo stesso numero di righe")
-        self._etichette = np.unique(self._y)
+        self._etichette = np.unique(etichette)
+        self._X = feature
+        self._y = etichette
         return self
 
     def predici(self, x: np.ndarray) -> np.integer | str:

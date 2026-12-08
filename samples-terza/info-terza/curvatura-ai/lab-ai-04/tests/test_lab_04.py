@@ -48,8 +48,8 @@ def test_labai04_02_separazione_per_soggetto():
     assert set(train["gruppo"]) == {"A", "B"}
     assert set(test["gruppo"]) == {"C"}
     assert not set(train["gruppo"]) & set(test["gruppo"])
-    assert (train["attivita"].value_counts() == 24).all()
-    assert (test["attivita"].value_counts() == 12).all()
+    assert train["attivita"].value_counts().to_dict() == dict.fromkeys(range(1, 7), 24)
+    assert test["attivita"].value_counts().to_dict() == dict.fromkeys(range(1, 7), 12)
     pd.testing.assert_frame_equal(har, istantanea)
 
 
@@ -84,11 +84,13 @@ def test_labai04_05_adatta_conserva_copie_e_valida():
     X = np.array([[0.0, 0.0], [0.4, 0.1], [10.0, 10.0], [9.6, 9.9]])
     y = np.array([0, 0, 1, 1])
     modello = ClassificatoreKNN(k=3).adatta(X, y)
-    X_modificata = X.copy()
-    X_modificata[0, 0] = 50.0
-    assert modello.predici([0.2, 0.0]) == 0  # la copia conservata non cambia
     assert modello.predici_tutti(X).tolist() == [0, 0, 1, 1]
     assert modello.errore(X, y) == 0.0
+    modello_copie = ClassificatoreKNN(k=1).adatta(X, y)
+    X[:2] = 50.0
+    assert modello_copie.predici([0.0, 0.0]) == 0
+    y[0] = 1
+    assert modello_copie.predici([0.0, 0.0]) == 0
     with pytest.raises(ValueError):
         ClassificatoreKNN(k=3).adatta(X, y[:-1])
     with pytest.raises(RuntimeError):
@@ -190,8 +192,6 @@ def test_labai04_11_equivalenza_con_scikit_learn():
         p_libreria = libreria.predict(X_test_n)
         assert float(np.mean(p_nostre == p_libreria)) == 1.0
         assert float(np.mean(p_libreria == y_test)) == pytest.approx(
-            nostro.errore(X_test_n, y_test), abs=1e-12
-        ) or float(np.mean(p_libreria == y_test)) == pytest.approx(
             1 - nostro.errore(X_test_n, y_test), abs=1e-12
         )
 

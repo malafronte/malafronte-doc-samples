@@ -72,6 +72,17 @@ def test_classificatore_knn_su_due_gruppi():
         ClassificatoreKNN(k=0)
 
 
+def test_adatta_conserva_copie_di_feature_ed_etichette():
+    X = np.array([[0.0], [10.0]])
+    y = np.array([0, 1])
+    modello = ClassificatoreKNN(k=1).adatta(X, y)
+
+    X[0, 0] = 50.0
+    assert modello.predici([0.0]) == 0
+    y[0] = 1
+    assert modello.predici([0.0]) == 0
+
+
 def test_spareggio_deterministico_del_voto():
     # Con k = 4 e due vicini per classe il voto è 2 a 2: vince l'etichetta minore.
     X = np.array([[0.0, 0.0], [0.1, 0.0], [1.0, 0.0], [1.1, 0.0]])

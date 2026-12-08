@@ -5,7 +5,7 @@ Lo script riproduce, in sequenza, i numeri stampati nel capitolo:
 1. separazione train/test per soggetto dell'estratto HAR e normalizzazione
    *min-max* calcolata soltanto sul train;
 2. errore di addestramento e di prova del classificatore `ClassificatoreKNN`
-   per `k` = 1, 3, 7, 25;
+   per `k` = 1, 3, 7, 15, 25;
 3. matrice di confusione multiclasse su test con `k` = 7 e lettura degli errori
    fra attività simili;
 4. confronto con `KNeighborsClassifier` di scikit-learn sulle stesse feature;
@@ -61,7 +61,7 @@ def main() -> None:
     minimi, massimi = normalizzazione_minmax(X_train)
     X_train_n = applica_normalizzazione(X_train, minimi, massimi)
     X_test_n = applica_normalizzazione(X_test, minimi, massimi)
-    for k in (1, 3, 7, 25):
+    for k in (1, 3, 7, 15, 25):
         modello = ClassificatoreKNN(k=k).adatta(X_train_n, y_train)
         print(
             f"k = {k}: errore train = {modello.errore(X_train_n, y_train):.4f}, "
