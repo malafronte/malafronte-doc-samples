@@ -50,13 +50,13 @@ def stato() -> int:
 def analizza(args: list[str]) -> int:
     """Esegue la pipeline del dominio scelto sugli argomenti ricevuti.
 
-    Contratto previsto: `analizza <dati.csv> <output.json>` carica la
-    tabella con lo schema del dominio, costruisce il motore, elabora il
-    lotto e salva il riepilogo; gli errori di dominio sono tradotti in
-    messaggi leggibili e in codice d'uscita 2, senza traccia tecnica
-    inspiegata. Da completare nella tappa AI-M5: finché gli strati a
-    monte sono incompleti il comando dichiara lo stato incompleto e
-    termina con un errore motivato invece di un prodotto parziale.
+    Contratto previsto: `analizza <dati> <output.json>` usa il caricatore
+    del dominio (CSV per dati tabellari, NPZ per Fashion-MNIST), costruisce
+    il motore, elabora il lotto e salva il riepilogo. Gli errori di dominio
+    producono un messaggio leggibile e il codice d'uscita 2.
+    Da completare nella tappa AI-M5: finché gli strati a monte sono
+    incompleti, il comando descrive le operazioni mancanti e termina
+    senza scrivere un riepilogo parziale.
     """
     incompleti = [
         voce for voce, condizione in mappa_stato().items() if condizione.startswith("da completare")

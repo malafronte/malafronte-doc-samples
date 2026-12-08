@@ -27,8 +27,9 @@ fornita). I controlli di Ruff terminano senza errori.
 Dalla cartella `starter-primo-progetto-ai`:
 
 ```powershell
+uv lock --check
 uv sync --frozen
-uv run pytest -q
+uv run --frozen pytest -q
 uv run ruff check .
 uv run ruff format --check .
 uv run python -m progetto_ai stato
@@ -50,7 +51,17 @@ uv run python -m progetto_ai stato
 | `tests/test_accettazione_pubblici.py` (AI-A01–AI-A12) | Forniti | Farli passare, aggiungere almeno tre casi propri motivati |
 | `DATASET_CARD.md` | Template | Compilarlo nella tappa AI-M1 per l'estratto scelto |
 | moduli di dominio propri | Da creare | Classi del dominio scelto, strategie e UML (AI-R02–AI-R04) |
-| `dati/` | Da creare | Copia locale dell'estratto scelto, documentata in `DATASET_CARD.md` |
+| `dati/` | Da creare per gli estratti locali | Copia ignorata da Git e documentata in `DATASET_CARD.md` |
+
+Prima di copiare un estratto, `git check-ignore -v -- dati/nome-estratto.csv`
+deve mostrare la regola `/dati/`; `git ls-files -- dati/` deve restituire un
+elenco vuoto. Nel repository si registrano la fonte e l'impronta; per le
+prove condivise si usano casi sintetici privi di dati personali.
+
+AI-A04 e AI-A05 verificano `carica_tabella` con CSV sintetici in tutti i
+domini. Il comando `analizza` usa il caricatore del dominio: CSV per gli
+estratti tabellari e i casi sintetici del tutor, NPZ tramite un caricatore
+dedicato per Fashion-MNIST.
 
 In AI-M4 si verifica lo stub con AI-A06; AI-A09 e AI-A11 sono prove
 d'integrazione da eseguire in AI-M5, quando è disponibile anche la validazione.

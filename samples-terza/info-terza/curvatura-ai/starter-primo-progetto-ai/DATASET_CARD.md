@@ -2,11 +2,10 @@
 
 Questa scheda accompagna il dataset **effettivamente usato dal proprio
 progetto** e va completata nella tappa AI-M1, prima di scrivere il codice
-di caricamento. Il progetto usa un estratto già documentato del catalogo
-didattico: la scheda registra la **copia locale** del progetto e le
-osservazioni fatte durante lo sviluppo. I modelli completi delle fonti
-sono nelle cartelle `dataset/` del catalogo; questa scheda non li
-sostituisce: li riassume e documenta l'uso specifico del progetto.
+di caricamento. Per gli estratti del catalogo didattico si documentano
+la **copia locale** ignorata da Git e l'uso previsto. Per il tutor si
+documenta il file sintetico con domande e risposte attese, usato solo per
+la valutazione. Le schede complete delle fonti sono in `dataset/`.
 
 ## 1. Identificazione e uso nel progetto
 
@@ -23,16 +22,16 @@ sostituisce: li riassume e documenta l'uso specifico del progetto.
 
 | Campo | Compilazione |
 | --- | --- |
-| Righe usate del file (totale e dopo eventuali filtri) | `(numero e filtro motivato, se applicato)` |
-| Colonne usate e significato per il dominio | `(elenco con il ruolo di ciascuna: input, etichetta, metadato)` |
-| Partizione tra sviluppo e verifica | `(quali righe restano fuori dallo sviluppo e perché)` |
+| Esempi usati (totale e dopo eventuali filtri) | `(numero di righe CSV o immagini NPZ e filtro motivato, se applicato)` |
+| Campi usati e significato per il dominio | `(colonne CSV o chiavi NPZ, con il ruolo di ciascuna: input, etichetta, metadato)` |
+| Partizione tra sviluppo e verifica | `(quali esempi restano fuori dallo sviluppo e perché)` |
 | Valori speciali incontrati | `(NaN, "unknown", -1, testo mascherato: come il progetto li tratta)` |
 
-## 3. Dizionario delle colonne
+## 3. Dizionario dei dati
 
-| Colonna | Tipo atteso | Dominio dei valori | Uso nel progetto |
+| Colonna o chiave NPZ | Tipo atteso e forma degli array | Dominio dei valori | Uso nel progetto |
 | --- | --- | --- | --- |
-| `(nome)` | `(int/float/str)` | `(unità o valori ammessi)` | `(input / etichetta / scartata)` |
+| `(nome)` | `(tipo del campo CSV oppure dtype e shape dell'array)` | `(unità o valori ammessi)` | `(input / etichetta / scartato)` |
 
 ## 4. Limiti, rischi e note etiche osservati
 
@@ -40,7 +39,7 @@ sostituisce: li riassume e documenta l'uso specifico del progetto.
 | --- | --- |
 | Squilibri osservati | `(proporzioni delle classi o sottogruppi, con conteggi reali)` |
 | Rischi di leakage per questo dominio | `(colonne da escludere dallo sviluppo e perché)` |
-| Personale identificativo | `(conferma che l'estratto non contiene dati personali e come è mascherato)` |
+| Dati personali | `(esito del controllo, limiti del mascheramento e modalità d'uso)` |
 | Limiti dichiarati del sistema | `(a quali domande il modello non risponde in modo affidabile)` |
 
 > **Regola della consegna:** il requisito AI-R13 verifica questa scheda

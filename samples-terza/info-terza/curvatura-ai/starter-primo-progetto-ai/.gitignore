@@ -9,6 +9,9 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 
+# Estratti locali: nel repository restano fonte, impronta e casi sintetici
+/dati/
+
 # Prodotti di elaborazione generati dal programma
 output/
 *.png
