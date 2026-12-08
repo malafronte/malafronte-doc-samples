@@ -1,0 +1,13 @@
+[project]
+name = "info-terza-ai-05"
+version = "0.1.0"
+description = "AI-05: modelli pre-addestrati via API OpenAI-compatibile, prompting strutturato JSON, test double e verifica su UCI #331 e UCI #228"
+requires-python = ">=3.13"
+dependencies = ["python-dotenv>=1.2,<2"]
+
+[dependency-groups]
+dev = ["pytest>=8.4,<10", "ruff>=0.11,<1"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

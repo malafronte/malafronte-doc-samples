@@ -1,0 +1,13 @@
+[project]
+name = "info-terza-lab-ai-05"
+version = "0.1.0"
+description = "LAB-AI-05: applicazione con modello pre-addestrato via API, test double e verifica delle allucinazioni"
+requires-python = ">=3.13"
+dependencies = ["python-dotenv>=1.2,<2"]
+
+[dependency-groups]
+dev = ["pytest>=8.4,<10", "ruff>=0.11,<1"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
