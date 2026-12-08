@@ -178,8 +178,7 @@ def valida_schema(
             continue
         valori = normalizza_testo(df[colonna], minuscole=True).dropna()
         dichiarate = {
-            codice.strip().lower()
-            for codice in sentinelle_dichiarate.get(colonna, ())
+            codice.strip().lower() for codice in sentinelle_dichiarate.get(colonna, ())
         }
         for sentinella in sorted(SENTINELLE_TESTUALI):
             celle = int((valori == sentinella).sum())
