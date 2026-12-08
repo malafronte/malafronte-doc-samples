@@ -1,0 +1,15 @@
+# Segreti locali: mai nel repository
+.env
+.env.*
+!.env.example
+
+# Ambiente e cache
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Prodotti di elaborazione generati dal programma
+output/
+*.png
+!documentazione/*.png
