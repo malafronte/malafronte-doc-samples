@@ -149,39 +149,44 @@ def estrai_json(testo: str) -> object:
 def valida_classificazione(
     dato: object, etichette: tuple[str, ...] = ("positivo", "negativo")
 ) -> dict:
-    """Verifica che il dato decodificato rispetti lo schema del dominio."""
+    """Verifica chiavi, tipi e valori del record; riunisce tutte le violazioni."""
     problemi = []
     if not isinstance(dato, dict):
         raise RispostaModelloNonValida(
             f"la risposta decodificata è {type(dato).__name__}, non un oggetto JSON"
         )
-    for chiave in ("etichetta", "confidenza", "motivazione"):
+    chiavi_attese = ("etichetta", "confidenza", "motivazione")
+    for chiave in chiavi_attese:
         if chiave not in dato:
             problemi.append(f"manca la chiave obbligatoria {chiave!r}")
-    if problemi:
-        raise RispostaModelloNonValida("; ".join(problemi))
+    for chiave in dato:
+        if chiave not in chiavi_attese:
+            problemi.append(f"chiave non ammessa: {chiave!r}")
 
-    etichetta = dato["etichetta"]
-    if etichetta not in etichette:
+    etichetta = dato.get("etichetta")
+    if "etichetta" in dato and etichetta not in etichette:
         ammesse = ", ".join(repr(e) for e in etichette)
         problemi.append(f"etichetta non ammessa: {etichetta!r} (ammesse {ammesse})")
 
-    confidenza = dato["confidenza"]
-    if isinstance(confidenza, bool) or not isinstance(confidenza, (int, float)):
-        problemi.append(f"confidenza non numerica: {confidenza!r} (atteso un numero)")
-    else:
-        if not 0.0 <= float(confidenza) <= 1.0:
+    confidenza = dato.get("confidenza")
+    if "confidenza" in dato:
+        if isinstance(confidenza, bool) or not isinstance(confidenza, (int, float)):
+            problemi.append(
+                f"confidenza non numerica: {confidenza!r} (atteso un numero)"
+            )
+        elif not 0.0 <= confidenza <= 1.0:
             problemi.append(
                 f"confidenza fuori intervallo: {confidenza!r} (ammesso [0.0, 1.0])"
             )
 
-    motivazione = dato["motivazione"]
-    if not isinstance(motivazione, str):
-        problemi.append(
-            f"motivazione non testuale: {motivazione!r} (attesa una stringa)"
-        )
-    elif not motivazione.strip():
-        problemi.append("motivazione vuota")
+    motivazione = dato.get("motivazione")
+    if "motivazione" in dato:
+        if not isinstance(motivazione, str):
+            problemi.append(
+                f"motivazione non testuale: {motivazione!r} (attesa una stringa)"
+            )
+        elif not motivazione.strip():
+            problemi.append("motivazione vuota")
 
     if problemi:
         raise RispostaModelloNonValida("; ".join(problemi))
@@ -287,6 +292,10 @@ class ClientOpenAICompatibile:
         except (urllib.error.URLError, TimeoutError) as errore:
             raise ServizioModelloNonDisponibile(
                 "servizio irraggiungibile o timeout scaduto"
+            ) from errore
+        except (UnicodeDecodeError, json.JSONDecodeError) as errore:
+            raise RispostaModelloNonValida(
+                "la risposta HTTP non contiene JSON UTF-8 valido"
             ) from errore
         return self.estrai_contenuto(risposta)
 

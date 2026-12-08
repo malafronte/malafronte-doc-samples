@@ -7,6 +7,7 @@ a completamento avvenuto la suite passa per intero.
 
 import json
 import re
+from io import BytesIO
 
 import pytest
 
@@ -243,6 +244,16 @@ def test_labai05_03_validazione_schema():
     ):
         with pytest.raises(RispostaModelloNonValida):
             valida_classificazione(dato_rotto)
+    with pytest.raises(RispostaModelloNonValida, match="chiave non ammessa: 'extra'"):
+        valida_classificazione(
+            {"etichetta": "positivo", "confidenza": 0.8, "motivazione": "x", "extra": 1}
+        )
+    with pytest.raises(RispostaModelloNonValida) as errore:
+        valida_classificazione({"etichetta": "positivo", "confidenza": 1.4, "extra": 1})
+    messaggio = str(errore.value)
+    assert "manca la chiave obbligatoria 'motivazione'" in messaggio
+    assert "chiave non ammessa: 'extra'" in messaggio
+    assert "confidenza fuori intervallo" in messaggio
     spam = valida_classificazione(
         {"etichetta": "spam", "confidenza": 0.9, "motivazione": "recapito presente"},
         etichette=("spam", "lecito"),
@@ -282,7 +293,7 @@ def test_labai05_06_propagazione_errori_di_dominio():
         ClassificatoreSentiment(StubGuasto()).classifica("Works great.")
 
 
-def test_labai05_07_adattatore_parti_pure(tmp_path, monkeypatch):
+def test_labai05_07_adattatore_e_risposte_simulate(tmp_path, monkeypatch):
     pulisci_ambiente(monkeypatch)
     percorso = scrivi_env(
         tmp_path,
@@ -311,6 +322,13 @@ def test_labai05_07_adattatore_parti_pure(tmp_path, monkeypatch):
     ):
         with pytest.raises(RispostaModelloNonValida):
             client.estrai_contenuto(risposta_rotta)
+    for corpo in (b"<html>Pagina di accesso</html>", b"\xff"):
+        monkeypatch.setattr(
+            "urllib.request.urlopen",
+            lambda *args, corpo=corpo, **kwargs: BytesIO(corpo),
+        )
+        with pytest.raises(RispostaModelloNonValida, match="JSON UTF-8 valido"):
+            client.completa(SISTEMA_SENTIMENT, "Works great.")
 
 
 def test_labai05_08_spy_registra_e_delega():

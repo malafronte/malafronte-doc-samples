@@ -162,12 +162,13 @@ def valida_classificazione(
 ) -> dict:
     """Verifica che il dato decodificato rispetti lo schema del dominio.
 
-    Il dato deve essere un dizionario con le tre chiavi obbligatorie
+    Il dato deve essere un dizionario con esattamente le tre chiavi
     `etichetta` (un valore fra quelli ammessi dal parametro `etichette`,
     per difetto `positivo` o `negativo`), `confidenza` (numero `int` o
     `float`, esclusi i booleani, nell'intervallo `[0.0, 1.0]`) e
     `motivazione` (stringa non vuota dopo la rimozione degli spazi ai
-    bordi). Ogni violazione viene raccolta in un'unica eccezione
+    bordi). Il controllo valuta la struttura, senza confrontare la motivazione
+    con il testo originale. Ogni violazione viene raccolta in un'unica eccezione
     `RispostaModelloNonValida` che elenca i problemi trovati. In caso di
     successo restituisce il dizionario normalizzato con `confidenza` di
     tipo `float` e `motivazione` senza spazi ai bordi.
@@ -177,33 +178,38 @@ def valida_classificazione(
         raise RispostaModelloNonValida(
             f"la risposta decodificata è {type(dato).__name__}, non un oggetto JSON"
         )
-    for chiave in ("etichetta", "confidenza", "motivazione"):
+    chiavi_attese = ("etichetta", "confidenza", "motivazione")
+    for chiave in chiavi_attese:
         if chiave not in dato:
             problemi.append(f"manca la chiave obbligatoria {chiave!r}")
-    if problemi:
-        raise RispostaModelloNonValida("; ".join(problemi))
+    for chiave in dato:
+        if chiave not in chiavi_attese:
+            problemi.append(f"chiave non ammessa: {chiave!r}")
 
-    etichetta = dato["etichetta"]
-    if etichetta not in etichette:
+    etichetta = dato.get("etichetta")
+    if "etichetta" in dato and etichetta not in etichette:
         ammesse = ", ".join(repr(e) for e in etichette)
         problemi.append(f"etichetta non ammessa: {etichetta!r} (ammesse {ammesse})")
 
-    confidenza = dato["confidenza"]
-    if isinstance(confidenza, bool) or not isinstance(confidenza, (int, float)):
-        problemi.append(f"confidenza non numerica: {confidenza!r} (atteso un numero)")
-    else:
-        if not 0.0 <= float(confidenza) <= 1.0:
+    confidenza = dato.get("confidenza")
+    if "confidenza" in dato:
+        if isinstance(confidenza, bool) or not isinstance(confidenza, (int, float)):
+            problemi.append(
+                f"confidenza non numerica: {confidenza!r} (atteso un numero)"
+            )
+        elif not 0.0 <= confidenza <= 1.0:
             problemi.append(
                 f"confidenza fuori intervallo: {confidenza!r} (ammesso [0.0, 1.0])"
             )
 
-    motivazione = dato["motivazione"]
-    if not isinstance(motivazione, str):
-        problemi.append(
-            f"motivazione non testuale: {motivazione!r} (attesa una stringa)"
-        )
-    elif not motivazione.strip():
-        problemi.append("motivazione vuota")
+    motivazione = dato.get("motivazione")
+    if "motivazione" in dato:
+        if not isinstance(motivazione, str):
+            problemi.append(
+                f"motivazione non testuale: {motivazione!r} (attesa una stringa)"
+            )
+        elif not motivazione.strip():
+            problemi.append("motivazione vuota")
 
     if problemi:
         raise RispostaModelloNonValida("; ".join(problemi))
@@ -225,8 +231,9 @@ class ClientOpenAICompatibile:
     verificabili offline; `completa` esegue la richiesta di rete con un
     timeout finito e traduce i guasti trasportati in eccezioni di dominio:
     `401` e `403` diventano `CredenzialiModelloNonValide`, `429` e gli errori
-    `5xx` e di rete diventano `ServizioModelloNonDisponibile`. Il messaggio
-    delle eccezioni non contiene mai la chiave.
+    `5xx` e di rete diventano `ServizioModelloNonDisponibile`. Un corpo HTTP
+    che non è JSON UTF-8 valido solleva `RispostaModelloNonValida`. I messaggi
+    delle eccezioni di dominio non riportano la chiave.
     """
 
     def __init__(
@@ -250,7 +257,7 @@ class ClientOpenAICompatibile:
 
         L'istruzione di sistema va nel messaggio con ruolo `system`, il dato
         da classificare nel messaggio con ruolo `user`; la `temperature`
-        bassa rende la classificazione ripetibile.
+        bassa riduce la variabilità, senza garantire risposte identiche.
         """
         return {
             "model": self.configurazione.modello,
@@ -327,6 +334,10 @@ class ClientOpenAICompatibile:
         except (urllib.error.URLError, TimeoutError) as errore:
             raise ServizioModelloNonDisponibile(
                 "servizio irraggiungibile o timeout scaduto"
+            ) from errore
+        except (UnicodeDecodeError, json.JSONDecodeError) as errore:
+            raise RispostaModelloNonValida(
+                "la risposta HTTP non contiene JSON UTF-8 valido"
             ) from errore
         return self.estrai_contenuto(risposta)
 

@@ -8,7 +8,8 @@ Gli estratti si trovano nella cartella `dataset/` della Curvatura AI:
 `sentiment_estratto.csv` (180 frasi), `sentiment_controllo.csv` (60 frasi di
 controllo disgiunte, per la griglia sulle allucinazioni) e
 `sms_spam_estratto.csv` (400 messaggi, 52 spam). Nessun test chiama la rete:
-l'adattatore HTTP viene verificato nelle sue sole parti pure.
+si verificano le parti pure dell'adattatore e la sua gestione dei corpi HTTP
+non decodificabili tramite risposte simulate.
 """
 
 import csv
@@ -163,12 +164,14 @@ def valida_classificazione(
 ) -> dict:
     """Verifica che il dato decodificato rispetti lo schema del dominio.
 
-    Il dato deve essere un dizionario con le tre chiavi obbligatorie
+    Il dato deve essere un dizionario con esattamente le tre chiavi
     `etichetta` (un valore fra quelli ammessi da `etichette`), `confidenza`
     (numero `int` o `float`, esclusi i booleani, nell'intervallo
     `[0.0, 1.0]`) e `motivazione` (stringa non vuota dopo la rimozione degli
-    spazi ai bordi). Ogni violazione va raccolta in un'unica eccezione
-    `RispostaModelloNonValida` che elenca tutti i problemi trovati. In caso
+    spazi ai bordi). Il confronto fra la motivazione e il testo originale
+    appartiene alla griglia di controllo. Ogni violazione va raccolta in
+    un'unica eccezione `RispostaModelloNonValida` che elenca tutti i problemi
+    trovati. In caso
     di successo restituire il dizionario normalizzato, con `confidenza`
     convertita a `float` e `motivazione` senza spazi ai bordi.
     """
@@ -187,8 +190,8 @@ class ClientOpenAICompatibile:
     legge il testo con `estrai_contenuto`. I guasti trasportati diventano
     eccezioni di dominio: `401` e `403` → `CredenzialiModelloNonValide`,
     `429` e gli errori `5xx` e di rete → `ServizioModelloNonDisponibile`.
-    Le due operazioni pure sono da completare e sono le uniche verificate dai
-    test offline.
+    Un corpo HTTP che non è JSON UTF-8 valido diventa
+    `RispostaModelloNonValida`. Le due operazioni pure sono da completare.
     """
 
     def __init__(
@@ -263,6 +266,10 @@ class ClientOpenAICompatibile:
         except (urllib.error.URLError, TimeoutError) as errore:
             raise ServizioModelloNonDisponibile(
                 "servizio irraggiungibile o timeout scaduto"
+            ) from errore
+        except (UnicodeDecodeError, json.JSONDecodeError) as errore:
+            raise RispostaModelloNonValida(
+                "la risposta HTTP non contiene JSON UTF-8 valido"
             ) from errore
         return self.estrai_contenuto(risposta)
 

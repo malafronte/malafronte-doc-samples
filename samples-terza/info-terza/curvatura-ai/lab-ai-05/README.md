@@ -18,11 +18,13 @@ uv run ruff format --check .
 ```
 
 **Esito atteso con lo starter incompleto:** `uv run pytest -q` riporta
-`12 failed`, perché ogni test si ferma su `NotImplementedError`, e i due
-controlli di Ruff terminano senza errori.
+`11 failed, 1 passed`: il caso `LABAI05-01` verifica la configurazione già
+fornita. I due controlli di Ruff terminano senza errori.
 
-**Esito atteso a completamento avvenuto:** `12 passed` e i controlli di
-Ruff senza errori.
+Alla fine della fase 3 si esegue `uv run pytest -q -k "not labai05_12"`:
+i primi undici test passano, mentre la griglia del caso `LABAI05-12` si completa
+nella fase 6. **Esito atteso a completamento avvenuto:** `12 passed` e i
+controlli di Ruff senza errori.
 
 La **soluzione di riferimento** si trova in `soluzioni/servizio_ai.py`, è
 una possibile realizzazione da consultare dopo il tentativo autonomo e si
@@ -34,10 +36,12 @@ uv run pytest -q -o pythonpath=soluzioni
 
 ## Configurazione locale (opzionale, per la prova su provider reale)
 
-I test non usano la rete e non richiedono alcun file `.env`. La fase 5 del
-laboratorio, quando il docente la abilita su un provider reale
-(*free tier* o server Ollama d'istituto), usa un file `.env` locale creato
-copiando `.env.example` e sostituendo i segnaposto:
+I test non usano la rete e non richiedono alcun file `.env`. L'estratto SMS
+resta nella prova offline: le sostituzioni dei recapiti non eliminano nomi
+propri e contenuti privati. Se il docente abilita una prova su un provider
+reale, si usa il lotto sintetico della fase 5 del laboratorio. Per configurare
+il servizio si crea un file `.env` locale copiando `.env.example` e sostituendo
+i segnaposto:
 
 ```text
 AI_BASE_URL=https://api.example.org/v1

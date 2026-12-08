@@ -1,11 +1,12 @@
 """Suite di verifica dei contratti del modulo `servizio_ai05`.
 
 I test sono interamente offline: nessuna chiamata di rete, nessuna chiave,
-nessun costo. L'adattatore HTTP reale è verificato soltanto nelle sue parti
-pure (`costruisci_corpo` ed `estrai_contenuto`).
+nessun costo. L'adattatore HTTP è verificato nelle sue parti pure e con
+corpi HTTP simulati che non si possono decodificare.
 """
 
 import json
+from io import BytesIO
 
 import pytest
 
@@ -80,6 +81,16 @@ def test_valida_rifiuta_casi_limite():
         )
     with pytest.raises(RispostaModelloNonValida):
         valida_classificazione(["positivo", 0.5])
+    with pytest.raises(RispostaModelloNonValida, match="chiave non ammessa: 'extra'"):
+        valida_classificazione(
+            {"etichetta": "positivo", "confidenza": 0.8, "motivazione": "x", "extra": 1}
+        )
+    with pytest.raises(RispostaModelloNonValida) as errore:
+        valida_classificazione({"etichetta": "positivo", "confidenza": 1.4, "extra": 1})
+    assert str(errore.value) == (
+        "manca la chiave obbligatoria 'motivazione'; chiave non ammessa: 'extra'; "
+        "confidenza fuori intervallo: 1.4 (ammesso [0.0, 1.0])"
+    )
 
 
 def test_valida_con_etichette_di_dominio_spam():
@@ -251,6 +262,19 @@ def test_adattatore_puro_corpo_e_contenuto():
         with pytest.raises(RispostaModelloNonValida):
             client.estrai_contenuto(risposta_rotta)
     assert "valore-fittizio" not in configurazione.rappresenta()
+
+
+def test_adattatore_rifiuta_corpi_http_non_decodificabili(monkeypatch):
+    client = ClientOpenAICompatibile(
+        ConfigurazioneAI("https://servizio.example.org/v1", "prova", "valore-fittizio")
+    )
+    for corpo in (b"<html>Pagina di accesso</html>", b"\xff"):
+        monkeypatch.setattr(
+            "urllib.request.urlopen",
+            lambda *args, corpo=corpo, **kwargs: BytesIO(corpo),
+        )
+        with pytest.raises(RispostaModelloNonValida, match="JSON UTF-8 valido"):
+            client.completa(SISTEMA_SENTIMENT, "Works great.")
 
 
 def test_configurazione_segna_i_campi_mancanti(tmp_path, monkeypatch):
