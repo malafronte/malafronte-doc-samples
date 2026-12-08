@@ -32,6 +32,7 @@ from servizio_ai05 import (
 )
 
 CARTELLA_DATASET = Path(__file__).resolve().parents[1] / "dataset"
+PERCORSO_SENTIMENT = CARTELLA_DATASET / "uci-331-sentiment" / "sentiment_estratto.csv"
 PERCORSO_CONTROLLO = CARTELLA_DATASET / "uci-331-sentiment" / "sentiment_controllo.csv"
 PERCORSO_SMS = CARTELLA_DATASET / "uci-228-sms-spam" / "sms_spam_estratto.csv"
 
