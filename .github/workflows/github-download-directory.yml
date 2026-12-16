@@ -60,7 +60,7 @@ jobs:
         run: |
           set -euo pipefail
           file=dist/github-download-directory.zip
-          notes="Scarica github-download-directory.zip, estrailo e avvia install.ps1 o install.sh. Commit $GITHUB_SHA."
+          notes="Scarica github-download-directory.zip ed estrailo. Su Windows fai doppio clic su install.cmd. Su Linux e macOS esegui bash install.sh. Commit $GITHUB_SHA."
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "$file" --clobber
             gh api --method PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/$TAG" \

@@ -26,6 +26,7 @@ FILES = (
     "github-folder.sh",
     "guida.txt",
     "install.py",
+    "install.cmd",
     "install.ps1",
     "install.sh",
 )

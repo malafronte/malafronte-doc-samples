@@ -10,17 +10,26 @@ Troverai i file in `./esercizi/mock-server-tutorial/`. Se ometti `./esercizi`, i
 
 ## Installazione
 
-1. [Scarica github-download-directory.zip](https://github.com/malafronte/malafronte-doc-samples/releases/download/github-download-directory-latest/github-download-directory.zip) ed estrai l’archivio.
-2. Installa [uv](https://docs.astral.sh/uv/) se manca. I comandi qui sotto lo usano per creare un ambiente Python dedicato.
-3. Apri il terminale nella cartella estratta che contiene `install.py` ed esegui il comando per la tua shell. Se hai già il repository, puoi partire da `tools-and-scripts/github-download-directory`.
+[Scarica github-download-directory.zip](https://github.com/malafronte/malafronte-doc-samples/releases/download/github-download-directory-latest/github-download-directory.zip) ed estrai l’archivio. Se hai già il repository, apri `tools-and-scripts/github-download-directory`.
 
-**PowerShell**
+### Windows
+
+1. Fai doppio clic su **`install.cmd`** nella cartella estratta.
+2. Al termine apri una nuova finestra di PowerShell e digita `github-download-directory`. Dovresti vedere la guida in italiano.
+
+L’installer usa PowerShell 7 se disponibile, altrimenti Windows PowerShell. Sceglie `python-git` se trova Git e `python-zip` negli altri casi. Per scaricare da repository privati serve Git.
+
+Se manca [uv](https://docs.astral.sh/uv/), l’installer scarica la versione 0.13.13 dalla release ufficiale di Astral, verifica il checksum SHA-256 e salva `uv.exe` nella cartella del tool. Il primo avvio può richiedere Internet anche per installare Python. Il programma crea un ambiente dedicato senza modificare il `PATH` di sistema.
+
+### Scelta manuale della variante
+
+Apri il terminale nella cartella estratta. In PowerShell esegui il comando seguente.
 
 ```powershell
 .\install.ps1
 ```
 
-**Bash, Git Bash o Zsh**
+In Bash, Git Bash o Zsh installa [uv](https://docs.astral.sh/uv/) se manca, poi esegui il comando seguente.
 
 ```bash
 bash install.sh

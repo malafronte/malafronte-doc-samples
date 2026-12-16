@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 from build_zip import build
-from install import COMMAND, FILES, HERE, START, configure, launcher
+from install import COMMAND, FILES, HERE, START, VERSIONS, configure, launcher
 
 
 class InstallTests(unittest.TestCase):
@@ -45,6 +45,42 @@ class InstallTests(unittest.TestCase):
 
     def test_package_bash(self):
         self.check_package("bash")
+
+    @unittest.skipUnless(os.name == "nt", "Avvio con doppio clic solo su Windows")
+    def test_windows_automatic(self):
+        home = self.profile.parent
+        profile = home / "profilo di prova.ps1"
+        with TemporaryDirectory(prefix="cartella estratta ", dir=home) as extracted:
+            with ZipFile(build(Path(extracted))) as archive:
+                archive.extractall(extracted)
+            result = subprocess.run(
+                ["cmd.exe", "/d", "/c", "install.cmd", "--profile", str(profile)],
+                cwd=Path(extracted) / COMMAND,
+                env=self.env,
+                stdin=subprocess.DEVNULL,
+                capture_output=True,
+                check=False,
+                timeout=120,
+            )
+            self.assertEqual(result.returncode, 0, (result.stdout, result.stderr))
+        expected = (
+            "python-git" if shutil.which("git", path=self.env["PATH"]) else "python-zip"
+        )
+        self.assertIn(VERSIONS[expected], profile.read_text(encoding="utf-8"))
+        output = subprocess.check_output(
+            [
+                "powershell.exe",
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-Command",
+                ". './profilo di prova.ps1'; github-download-directory",
+            ],
+            cwd=home,
+            env=self.env,
+            timeout=20,
+        )
+        self.assertIn(b"Uso: github-download-directory ", output)
 
     def check_package(self, shell):
         home = self.profile.parent

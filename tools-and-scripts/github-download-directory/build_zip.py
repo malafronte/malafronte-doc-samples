@@ -14,6 +14,8 @@ def build(directory):
             content = path.read_text(encoding="utf-8")
             if name == "README.md":
                 content = content.replace("](../../LICENSE)", "](LICENSE)")
+            if name == "install.cmd":
+                content = content.replace("\n", "\r\n")
             archive.writestr(f"{COMMAND}/{name}", content.encode("utf-8"))
     return target
 
