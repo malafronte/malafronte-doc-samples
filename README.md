@@ -90,4 +90,4 @@ Codice Python del corso di programmazione della terza (sito [info-terza](https:/
 
 ### GitHub Download Directory
 
-Con `download-github-folder` puoi scaricare una cartella da GitHub incollando il suo URL nel terminale. La [guida di installazione](tools-and-scripts/github-download-directory/README.md) spiega come scegliere tra Git e ZIP e configurare il comando in PowerShell, Bash o Zsh.
+Con `github-download-directory` puoi scaricare una cartella da GitHub incollando il suo URL nel terminale. [Scarica lo ZIP del tool](https://github.com/malafronte/malafronte-doc-samples/releases/download/github-download-directory-latest/github-download-directory.zip) e segui la [guida di installazione](tools-and-scripts/github-download-directory/README.md#installazione) per PowerShell, Bash o Zsh.

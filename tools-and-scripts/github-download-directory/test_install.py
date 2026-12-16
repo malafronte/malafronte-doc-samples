@@ -1,11 +1,14 @@
+import os
 import shutil
 import subprocess
 import sys
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from zipfile import ZipFile
 
-from install import HERE, START, configure, launcher
+from build_zip import build
+from install import COMMAND, FILES, HERE, START, configure, launcher
 
 
 class InstallTests(unittest.TestCase):
@@ -13,6 +16,7 @@ class InstallTests(unittest.TestCase):
         tmp = TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.profile = Path(tmp.name) / "profilo di prova"
+        self.env = {**os.environ, "HOME": tmp.name, "USERPROFILE": tmp.name}
         self.original = "# già presente\n".encode()
         self.profile.write_bytes(self.original)
 
@@ -25,10 +29,69 @@ class InstallTests(unittest.TestCase):
             "--profile",
             str(self.profile),
         ]
-        subprocess.run(args, input=b"2\n", check=True, capture_output=True)
-        self.assertIn("download-github-folder.py", self.profile.read_text())
-        subprocess.run([*args, "--uninstall"], check=True, capture_output=True)
+        subprocess.run(
+            args, input=b"2\n", check=True, capture_output=True, env=self.env
+        )
+        self.assertIn("github-download-directory.py", self.profile.read_text())
+        subprocess.run(
+            [*args, "--uninstall"], check=True, capture_output=True, env=self.env
+        )
         self.assertEqual(self.profile.read_bytes(), self.original)
+
+    def test_package_powershell(self):
+        if not shutil.which("pwsh"):
+            self.skipTest("PowerShell assente")
+        self.check_package("powershell")
+
+    def test_package_bash(self):
+        self.check_package("bash")
+
+    def check_package(self, shell):
+        home = self.profile.parent
+        installed = home / ".local/share" / COMMAND
+        with TemporaryDirectory(dir=home) as extracted:
+            with ZipFile(build(Path(extracted))) as archive:
+                self.assertEqual(
+                    set(archive.namelist()),
+                    {f"{COMMAND}/{name}" for name in (*FILES, "README.md", "LICENSE")},
+                )
+                archive.extractall(extracted)
+            if shell == "powershell":
+                command = ["pwsh", "-NoProfile", "-File", "./install.ps1"]
+                run = [
+                    "pwsh",
+                    "-NoProfile",
+                    "-Command",
+                    ". ./profile.ps1; github-download-directory",
+                ]
+            else:
+                bash = (
+                    shutil.which("bash")
+                    if os.name != "nt"
+                    else shutil.which("bash.exe", path=r"C:\Program Files\Git\bin")
+                )
+                if not bash:
+                    self.skipTest("Bash assente")
+                command = [bash, "install.sh", "--shell", shell]
+                run = [bash, "-c", ". ./profile.ps1; github-download-directory"]
+            result = subprocess.run(
+                [
+                    *command,
+                    "--variant",
+                    "python-zip",
+                    "--profile",
+                    str(home / "profile.ps1"),
+                ],
+                cwd=Path(extracted) / COMMAND,
+                env=self.env,
+                capture_output=True,
+                check=False,
+                timeout=90,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(all((installed / name).is_file() for name in FILES))
+        output = subprocess.check_output(run, cwd=home, env=self.env, timeout=20)
+        self.assertIn(b"Uso: github-download-directory ", output)
 
     def test_preserve_profile(self):
         for original in [b"", b"# test", b"# test\r\n", b"\xef\xbb\xbf# test\n"]:
@@ -43,6 +106,21 @@ class InstallTests(unittest.TestCase):
             configure(self.profile, None)
         self.assertEqual(self.profile.read_text(), START)
 
+    def test_upgrade(self):
+        for shell in ("powershell", "bash", "zsh"):
+            with self.subTest(shell=shell):
+                function = launcher(shell, "python-zip")
+                configure(self.profile, function)
+                previous = self.profile.read_bytes().replace(
+                    COMMAND.encode(), b"download-github-folder"
+                )
+                self.profile.write_bytes(previous)
+                configure(self.profile, function)
+                self.assertNotIn(b"download-github-folder", self.profile.read_bytes())
+                self.assertEqual(self.profile.read_text().count(START), 1)
+                configure(self.profile, None)
+                self.assertEqual(self.profile.read_bytes(), self.original)
+
     def test_shells(self):
         for shell, command in [
             (
@@ -51,7 +129,7 @@ class InstallTests(unittest.TestCase):
                     "pwsh",
                     "-NoProfile",
                     "-Command",
-                    ". ./test.ps1; download-github-folder; exit $LASTEXITCODE",
+                    ". ./test.ps1; github-download-directory; exit $LASTEXITCODE",
                 ],
             ),
             (
@@ -61,10 +139,10 @@ class InstallTests(unittest.TestCase):
                     if sys.platform != "win32"
                     else shutil.which("bash.exe", path=r"C:\Program Files\Git\bin"),
                     "-c",
-                    ". ./test.ps1; download-github-folder",
+                    ". ./test.ps1; github-download-directory",
                 ],
             ),
-            ("zsh", ["zsh", "-f", "-c", ". ./test.ps1; download-github-folder"]),
+            ("zsh", ["zsh", "-f", "-c", ". ./test.ps1; github-download-directory"]),
         ]:
             with self.subTest(shell=shell):
                 if not command[0] or not shutil.which(command[0]):
@@ -82,6 +160,6 @@ class InstallTests(unittest.TestCase):
                         timeout=20,
                     )
                     self.assertEqual(result.returncode, 0, result.stderr)
-                    self.assertIn(b"Uso: download-github-folder ", result.stdout)
+                    self.assertIn(b"Uso: github-download-directory ", result.stdout)
                 configure(profile, None)
                 self.assertEqual(profile.read_bytes(), self.original)

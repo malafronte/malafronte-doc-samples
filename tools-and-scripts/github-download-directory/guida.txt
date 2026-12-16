@@ -1,4 +1,4 @@
-Uso: download-github-folder [-h] [--branch NOME] URL [DIRECTORY]
+Uso: github-download-directory [-h] [--branch NOME] URL [DIRECTORY]
 
 Argomenti
   URL            Indirizzo della cartella su GitHub (obbligatorio per scaricare).
@@ -9,4 +9,4 @@ Opzioni
   --branch NOME  Indica il nome completo del branch se contiene / (es. lab/api).
 
 Esempio
-  download-github-folder "https://github.com/autore/progetto/tree/main/docs" ./esercizi
+  github-download-directory "https://github.com/autore/progetto/tree/main/docs" ./esercizi

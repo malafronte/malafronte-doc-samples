@@ -1,23 +1,34 @@
-"""Configura download-github-folder nel profilo della shell corrente."""
+"""Configura github-download-directory nel profilo della shell corrente."""
 
 import argparse
 import os
 import shlex
 import shutil
 import sys
+import venv
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 HERE = Path(__file__).resolve().parent
-COMMAND = "download-github-folder"
-START = "# >>> download-github-folder >>>"
-END = "# <<< download-github-folder <<<"
+COMMAND = "github-download-directory"
+LEGACY_COMMAND = "download-github-folder"
+START = f"# >>> {COMMAND} >>>"
+END = f"# <<< {COMMAND} <<<"
 VERSIONS = {
-    "python-git": "download-github-folder-optimized.py",
-    "python-zip": "download-github-folder.py",
-    "bash-git": "download-github-folder-optimized.sh",
-    "bash-zip": "download-github-folder.sh",
+    "python-git": "github-download-directory-optimized.py",
+    "python-zip": "github-download-directory.py",
+    "bash-git": "github-download-directory-optimized.sh",
+    "bash-zip": "github-download-directory.sh",
 }
+FILES = (
+    *VERSIONS.values(),
+    "github_folder.py",
+    "github-folder.sh",
+    "guida.txt",
+    "install.py",
+    "install.ps1",
+    "install.sh",
+)
 
 
 def choose():
@@ -29,9 +40,8 @@ def choose():
     return list(VERSIONS)[int(answer) - 1]
 
 
-def launcher(shell, version):
-    script = HERE / VERSIONS[version]
-    interpreter = sys.executable
+def launcher(shell, version, directory=HERE, interpreter=sys.executable):
+    script = directory / VERSIONS[version]
     if version.startswith("bash"):
         interpreter = shutil.which("bash")
         if os.name == "nt":
@@ -55,6 +65,25 @@ def launcher(shell, version):
     return f'{COMMAND}() {{ {args} "$@"; }}'
 
 
+def install(shell, version):
+    directory = Path.home() / ".local/share" / COMMAND
+    env = directory / ".venv"
+    python = env / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+    function = launcher(shell, version, directory, str(python))
+    if not python.is_file():
+        venv.create(env, with_pip=False)
+    if HERE != directory.resolve():
+        for name in FILES:
+            with NamedTemporaryFile(dir=directory, delete=False) as stream:
+                temp = Path(stream.name)
+            try:
+                shutil.copyfile(HERE / name, temp)
+                temp.replace(directory / name)
+            finally:
+                temp.unlink(missing_ok=True)
+    return function
+
+
 def configure(profile, function):
     original = profile.read_bytes() if profile.exists() else b""
     text = original.decode("utf-8")
@@ -65,23 +94,27 @@ def configure(profile, function):
     newline = "\r\n" if "\r\n" in text else "\n"
     # La prima riga vuota appartiene al blocco, anche nei profili senza a capo finale.
     block = newline.join(["", START, function, END, ""]) if function else ""
-    if START in text or END in text:
-        if text.count(START) != 1 or text.count(END) != 1:
+    for name in (LEGACY_COMMAND, COMMAND):
+        start, end = f"# >>> {name} >>>", f"# <<< {name} <<<"
+        if start not in text and end not in text:
+            continue
+        if text.count(start) != 1 or text.count(end) != 1:
             raise ValueError("Blocco di installazione incompleto o duplicato")
-        before, _, rest = text.partition(START)
-        body, marker, after = rest.partition(END)
+        before, _, rest = text.partition(start)
+        body, marker, after = rest.partition(end)
         if (
             not marker
             or len(body.splitlines()) != 2
             or not body.startswith(
-                (newline + "function " + COMMAND + " {", newline + COMMAND + "() {")
+                (newline + "function " + name + " {", newline + name + "() {")
             )
             or not before.endswith(newline)
             or not after.startswith(newline)
         ):
             raise ValueError("Il blocco di installazione è stato modificato")
-        text = before.removesuffix(newline) + block + after.removeprefix(newline)
-    elif function:
+        replacement = block if name == COMMAND else ""
+        text = before.removesuffix(newline) + replacement + after.removeprefix(newline)
+    if function and START not in text:
         text += block
     if text.encode() != original:
         profile.parent.mkdir(parents=True, exist_ok=True)
@@ -110,7 +143,7 @@ def main():
     profile = args.profile or Path.home() / f".{args.shell}rc"
     try:
         function = (
-            None if args.uninstall else launcher(args.shell, args.variant or choose())
+            None if args.uninstall else install(args.shell, args.variant or choose())
         )
         configure(profile, function)
     except (OSError, ValueError, EOFError) as error:

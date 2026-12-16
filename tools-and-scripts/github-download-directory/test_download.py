@@ -42,7 +42,7 @@ class DownloadTests(unittest.TestCase):
         self.assertEqual((self.target / ".env.example").read_bytes(), b"lab")
 
     def run_zip(self):
-        script = str(HERE / "download-github-folder.py")
+        script = str(HERE / "github-download-directory.py")
         with (
             patch.object(sys, "argv", [script, *ARGS, str(self.out)]),
             patch(
@@ -73,7 +73,7 @@ class DownloadTests(unittest.TestCase):
                         timeout=10,
                     )
                     self.assertEqual(result.stderr, b"")
-                    self.assertIn(b"Uso: download-github-folder ", result.stdout)
+                    self.assertIn(b"Uso: github-download-directory ", result.stdout)
                     self.assertIn(b"Mostra questa guida", result.stdout)
                     self.assertNotIn(script.name.encode(), result.stdout)
                     outputs.append(result.stdout)
@@ -147,7 +147,7 @@ class DownloadTests(unittest.TestCase):
         }
         for cmd in [[sys.executable], *([[BASH]] if BASH else [])]:
             suffix = "py" if cmd[0] == sys.executable else "sh"
-            script = [*cmd, str(HERE / f"download-github-folder-optimized.{suffix}")]
+            script = [*cmd, str(HERE / f"github-download-directory-optimized.{suffix}")]
             with self.subTest(suffix=suffix):
                 self.out = self.root / f"output {suffix}"
                 self.target = self.out / "unità 1"
@@ -168,7 +168,7 @@ class DownloadTests(unittest.TestCase):
         if not BASH:
             self.skipTest("Bash assente")
         stub = 'curl() { cp demo.zip "$4"; }; source "$0" "$@"'
-        script = [BASH, "-c", stub, str(HERE / "download-github-folder.sh")]
+        script = [BASH, "-c", stub, str(HERE / "github-download-directory.sh")]
         result = self.invoke(script, *ARGS)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.check_output()

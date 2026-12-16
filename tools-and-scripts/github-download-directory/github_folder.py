@@ -50,7 +50,9 @@ class DownloadParser(argparse.ArgumentParser):
 
 
 def main(download, *, git=False):
-    parser = DownloadParser(prog="download-github-folder", description=download.__doc__)
+    parser = DownloadParser(
+        prog="github-download-directory", description=download.__doc__
+    )
     parser.add_argument("url", metavar="URL")
     parser.add_argument("output", nargs="?", default=".", metavar="DIRECTORY")
     parser.add_argument("--branch", metavar="NOME")

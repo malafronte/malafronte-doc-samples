@@ -1,55 +1,57 @@
-# Scaricare una cartella da GitHub
+# GitHub Download Directory
 
 Apri la cartella su GitHub e copia l’indirizzo dalla barra del browser. Dopo l’installazione puoi usarlo da qualsiasi directory.
 
 ```sh
-download-github-folder "https://github.com/malafronte/malafronte-doc-samples/tree/main/samples-quarta/api_client_server_demos/mock-server-tutorial" ./esercizi
+github-download-directory "https://github.com/malafronte/malafronte-doc-samples/tree/main/samples-quarta/api_client_server_demos/mock-server-tutorial" ./esercizi
 ```
 
 Troverai i file in `./esercizi/mock-server-tutorial/`. Se ometti `./esercizi`, il comando crea la cartella nella directory corrente. Se esiste già, si ferma senza sovrascriverla.
 
 ## Installazione
 
-Apri il terminale in `tools-and-scripts/github-download-directory`. L’installer richiede Python 3.10 o successivo e usa solo la libreria standard. Gli esempi creano un ambiente locale con [uv](https://docs.astral.sh/uv/). Se hai già creato `.venv`, salta la prima riga.
+1. [Scarica github-download-directory.zip](https://github.com/malafronte/malafronte-doc-samples/releases/download/github-download-directory-latest/github-download-directory.zip) ed estrai l’archivio.
+2. Installa [uv](https://docs.astral.sh/uv/) se manca. I comandi qui sotto lo usano per creare un ambiente Python dedicato.
+3. Apri il terminale nella cartella estratta che contiene `install.py` ed esegui il comando per la tua shell. Se hai già il repository, puoi partire da `tools-and-scripts/github-download-directory`.
 
 **PowerShell**
 
 ```powershell
-uv venv .venv
-.\.venv\Scripts\python.exe install.py --shell powershell --profile "$PROFILE"
+.\install.ps1
 ```
 
-**Bash o Zsh su Linux e macOS**
+**Bash, Git Bash o Zsh**
 
 ```bash
-uv venv .venv
-.venv/bin/python install.py --shell bash
+bash install.sh
 ```
 
-Per Zsh usa `--shell zsh`. In Git Bash su Windows usa `.venv/Scripts/python.exe install.py --shell bash`.
+Lo script sceglie Zsh se è la shell predefinita, altrimenti Bash. Puoi indicare il profilo desiderato con `bash install.sh --shell zsh` o `bash install.sh --shell bash`.
 
-Premi Invio per usare **Python con Git**, oppure scegli una voce del menu. Riapri la shell e verifica con `download-github-folder --help`.
+Premi Invio per usare **Python con Git**, oppure scegli una voce del menu. Riapri la shell e verifica con `github-download-directory --help`.
+
+Se usavi `download-github-folder`, ripeti l’installazione sullo stesso profilo e riapri la shell. L’installer sostituisce il vecchio comando con `github-download-directory`.
 
 | Scelta | Variante | Requisiti per il download | Script |
 | --- | --- | --- | --- |
-| 1 | `python-git` | Python e Git recente | [download-github-folder-optimized.py](download-github-folder-optimized.py) |
-| 2 | `python-zip` | Python | [download-github-folder.py](download-github-folder.py) |
-| 3 | `bash-git` | Bash e Git recente | [download-github-folder-optimized.sh](download-github-folder-optimized.sh) |
-| 4 | `bash-zip` | Bash, curl e unzip | [download-github-folder.sh](download-github-folder.sh) |
+| 1 | `python-git` | Python e Git recente | [github-download-directory-optimized.py](github-download-directory-optimized.py) |
+| 2 | `python-zip` | Python | [github-download-directory.py](github-download-directory.py) |
+| 3 | `bash-git` | Bash e Git recente | [github-download-directory-optimized.sh](github-download-directory-optimized.sh) |
+| 4 | `bash-zip` | Bash, curl e unzip | [github-download-directory.sh](github-download-directory.sh) |
 
 Le varianti **Git** clonano l’ultima revisione del branch con `--filter=blob:none` e usano `sparse-checkout`. Git può trasferire anche file delle directory superiori. Le varianti **ZIP** scaricano l’intero archivio del branch ed estraggono la cartella scelta. Usale per repository pubblici se non hai Git.
 
-L’installer aggiunge una funzione al profilo indicato in PowerShell, a `~/.bashrc` in Bash o a `~/.zshrc` in Zsh. Puoi scegliere un altro file con `--profile`. La funzione richiama lo script nel repository e, per Python, l’interprete usato durante l’installazione. Se sposti la cartella o cambi ambiente, ripeti l’installazione.
+L’installer copia gli script in `~/.local/share/github-download-directory` e configura il comando in `$PROFILE` per PowerShell, `~/.bashrc` per Bash o `~/.zshrc` per Zsh. Puoi scegliere un altro file con `--profile`. A installazione conclusa puoi eliminare lo ZIP e la cartella estratta.
 
-- Per cambiare versione, ripeti il comando di installazione. Aggiungi ad esempio `--variant bash-git` per saltare il menu.
-- Per rimuovere la funzione, ripeti lo stesso comando con `--uninstall` al posto di `--variant …` e riapri la shell.
+- Per aggiornare il tool, scarica il nuovo ZIP e ripeti l’installazione. Aggiungi `--variant bash-git` per scegliere direttamente la versione Bash con Git.
+- Per rimuovere il comando dal profilo, usa `& "$HOME/.local/share/github-download-directory/install.ps1" --uninstall` in PowerShell o `bash ~/.local/share/github-download-directory/install.sh --uninstall` in Bash o Zsh. Indica lo stesso profilo usato in fase di installazione e riapri la shell. Se nessun altro profilo usa il tool, puoi eliminare anche la directory di installazione.
 
 ## Uso
 
-Esegui `download-github-folder` senza argomenti per leggere la guida in italiano. Le opzioni `-h` e `--help` mostrano la stessa guida.
+Esegui `github-download-directory` senza argomenti per leggere la guida in italiano. Le opzioni `-h` e `--help` mostrano la stessa guida.
 
 ```text
-Uso: download-github-folder [-h] [--branch NOME] URL [DIRECTORY]
+Uso: github-download-directory [-h] [--branch NOME] URL [DIRECTORY]
 ```
 
 Le parentesi quadre indicano gli argomenti facoltativi e vanno omesse quando scrivi il comando.
@@ -64,7 +66,7 @@ Le parentesi quadre indicano gli argomenti facoltativi e vanno omesse quando scr
 Usa l’indirizzo della cartella (`/tree/`). Se il nome del branch contiene una barra, specificalo per distinguere il branch dal percorso. Ad esempio, per scaricare `docs` dal branch `lab/api` usa il seguente formato.
 
 ```sh
-download-github-folder --branch lab/api "https://github.com/autore/progetto/tree/lab/api/docs"
+github-download-directory --branch lab/api "https://github.com/autore/progetto/tree/lab/api/docs"
 ```
 
 Per un repository privato scegli una variante Git. Il comando usa le credenziali configurate in Git oppure la variabile d’ambiente `GITHUB_TOKEN`, se presente. Evita di digitare il token nella riga di comando perché può restare nella cronologia.
@@ -74,11 +76,13 @@ Per un repository privato scegli una variante Git. Il comando usa le credenziali
 Puoi eseguire direttamente uno degli script della tabella con gli stessi argomenti. Tieni accanto allo script `guida.txt` e il file condiviso `github_folder.py` o `github-folder.sh`.
 
 ```bash
-bash download-github-folder-optimized.sh "https://github.com/malafronte/malafronte-doc-samples/tree/main/tools-and-scripts/github-download-directory" ./prova
+bash github-download-directory-optimized.sh "https://github.com/malafronte/malafronte-doc-samples/tree/main/tools-and-scripts/github-download-directory" ./prova
 ```
 
-## Test
+## Test e distribuzione dal repository
 
-Esegui `.venv/bin/python -m unittest -v` oppure `.\.venv\Scripts\python.exe -m unittest -v` su Windows. I test usano un repository Git locale, un archivio ZIP e profili temporanei. Le prove delle shell assenti vengono saltate.
+Da `tools-and-scripts/github-download-directory` esegui `uv run --isolated --no-project --python 3.12 python -m unittest -v` per provare gli script con un repository locale e profili temporanei. Per creare `dist/github-download-directory.zip` esegui `uv run --isolated --no-project --python 3.12 python build_zip.py`.
+
+Il workflow [GitHub Download Directory](https://github.com/malafronte/malafronte-doc-samples/actions/workflows/github-download-directory.yml) parte quando una push su `main` modifica la cartella del tool. Puoi anche avviarlo dalla scheda Actions. Solo da `main`, dopo i test su Linux e Windows, aggiorna lo ZIP e il tag `github-download-directory-latest` della stessa release.
 
 [Licenza MIT](../../LICENSE)

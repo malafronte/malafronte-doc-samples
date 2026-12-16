@@ -19,7 +19,7 @@ def download(repo, branch, folder, tmp, token):
             subprocess.run([*git, *args], cwd=tmp, env=env, check=True)
         except FileNotFoundError:
             raise RuntimeError(
-                "Git non trovato. Installa Git o usa download-github-folder.py"
+                "Git non trovato. Installa Git o usa github-download-directory.py"
             ) from None
         except subprocess.CalledProcessError:
             raise RuntimeError(

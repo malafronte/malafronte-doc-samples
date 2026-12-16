@@ -1,0 +1,72 @@
+name: GitHub Download Directory
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools-and-scripts/github-download-directory/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-download-directory-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: tools-and-scripts/github-download-directory
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@v7
+      - name: Installa Zsh
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y zsh
+      - name: Verifica download e installazione
+        run: uv run --isolated --no-project --python 3.12 python -m unittest -v
+
+  release:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+      - name: Crea e controlla lo ZIP
+        run: |
+          uv run --isolated --no-project --python 3.12 python build_zip.py
+          unzip -t dist/github-download-directory.zip
+      - name: Aggiorna la release del tool
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: github-download-directory-latest
+        run: |
+          set -euo pipefail
+          file=dist/github-download-directory.zip
+          notes="Scarica github-download-directory.zip, estrailo e avvia install.ps1 o install.sh. Commit $GITHUB_SHA."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$file" --clobber
+            gh api --method PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/$TAG" \
+              -f sha="$GITHUB_SHA" -F force=true --silent
+            gh release edit "$TAG" --notes "$notes" --latest=false
+          else
+            gh release create "$TAG" "$file" --target "$GITHUB_SHA" \
+              --title "GitHub Download Directory" --notes "$notes" --latest=false
+          fi
