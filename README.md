@@ -90,19 +90,4 @@ Codice Python del corso di programmazione della terza (sito [info-terza](https:/
 
 ### GitHub Download Directory
 
-Script utili per scaricare sottocartelle specifiche da repository GitHub, simile a [download-directory.github.io](https://download-directory.github.io) ma eseguibili localmente.
-
-- **[download-github-folder.py](tools-and-scripts/github-download-directory/download-github-folder.py)** - Script Python base per scaricare cartelle da GitHub su repository pubblici (non supporta repository privati)
-- **[download-github-folder.sh](tools-and-scripts/github-download-directory/download-github-folder.sh)** - Script Bash base per scaricare cartelle da GitHub su repository pubblici (non supporta repository privati)
-- **[download-github-folder-optimized.py](tools-and-scripts/github-download-directory/download-github-folder-optimized.py)** ⭐ - Versione Python ottimizzata con `git sparse-checkout` (consigliata) - supporta repository privati con token
-- **[download-github-folder-optimized.sh](tools-and-scripts/github-download-directory/download-github-folder-optimized.sh)** ⭐ - Versione Bash ottimizzata con `git sparse-checkout` (consigliata) - supporta repository privati con token
-
-**Caratteristiche delle versioni ottimizzate:**
-
-- 📥 Scarica solo la cartella richiesta (non l'intero repository)
-- 🎯 Funziona con qualsiasi repository GitHub
-- 🛡️ Gestione automatica degli errori
-- 🧹 Pulizia automatica dei file temporanei
-- 🔐 Supporto ai repository privati tramite token GitHub
-
-Per maggiori dettagli sull'utilizzo, consulta il [README dedicato](tools-and-scripts/github-download-directory/README.md).
+Con `download-github-folder` puoi scaricare una cartella da GitHub incollando il suo URL nel terminale. La [guida di installazione](tools-and-scripts/github-download-directory/README.md) spiega come scegliere tra Git e ZIP e configurare il comando in PowerShell, Bash o Zsh.
