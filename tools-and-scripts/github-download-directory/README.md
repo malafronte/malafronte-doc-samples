@@ -37,7 +37,7 @@ Se usavi `download-github-folder`, ripeti l’installazione sullo stesso profilo
 | 1 | `python-git` | Python e Git recente | [github-download-directory-optimized.py](github-download-directory-optimized.py) |
 | 2 | `python-zip` | Python | [github-download-directory.py](github-download-directory.py) |
 | 3 | `bash-git` | Bash e Git recente | [github-download-directory-optimized.sh](github-download-directory-optimized.sh) |
-| 4 | `bash-zip` | Bash, curl e unzip | [github-download-directory.sh](github-download-directory.sh) |
+| 4 | `bash-zip` | Bash, curl e unzip oppure tar.exe di Windows | [github-download-directory.sh](github-download-directory.sh) |
 
 Le varianti **Git** clonano l’ultima revisione del branch con `--filter=blob:none` e usano `sparse-checkout`. Git può trasferire anche file delle directory superiori. Le varianti **ZIP** scaricano l’intero archivio del branch ed estraggono la cartella scelta. Usale per repository pubblici se non hai Git.
 

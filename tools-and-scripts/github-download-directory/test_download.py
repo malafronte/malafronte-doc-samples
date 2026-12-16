@@ -168,6 +168,11 @@ class DownloadTests(unittest.TestCase):
         if not BASH:
             self.skipTest("Bash assente")
         stub = 'curl() { cp demo.zip "$4"; }; source "$0" "$@"'
+        if (
+            os.name == "nt"
+            and (Path(os.environ["SystemRoot"]) / "System32/tar.exe").is_file()
+        ):
+            stub = "unzip() { return 127; }; " + stub
         script = [BASH, "-c", stub, str(HERE / "github-download-directory.sh")]
         result = self.invoke(script, *ARGS)
         self.assertEqual(result.returncode, 0, result.stderr)
